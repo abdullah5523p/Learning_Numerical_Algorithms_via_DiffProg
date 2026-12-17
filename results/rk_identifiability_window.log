@@ -1,0 +1,10 @@
+nb06 all four
+  order 1: best achievable max|r| 8.0e-14 at h=1.0e-03;  h with error < 1e-6: [0.0001]..[0.0722]
+  order 2: best achievable max|r| 1.3e-10 at h=1.0e-03;  h with error < 1e-6: [0.0001]..[0.0226]
+  order 3: best achievable max|r| 1.4e-07 at h=1.5e-03;  h with error < 1e-6: [0.0007]..[0.0033]
+  order 4: best achievable max|r| 1.0e-04 at h=1.5e-03;  h with error < 1e-6: []..[]
+suite: all 8 families
+  order 1: best achievable max|r| 4.1e-14 at h=1.0e-03;  h with error < 1e-6: [0.0001]..[0.049]
+  order 2: best achievable max|r| 3.9e-11 at h=6.9e-04;  h with error < 1e-6: [0.0001]..[0.0226]
+  order 3: best achievable max|r| 4.8e-08 at h=1.0e-03;  h with error < 1e-6: [0.0003]..[0.0048]
+  order 4: best achievable max|r| 1.4e-04 at h=6.9e-04;  h with error < 1e-6: []..[]

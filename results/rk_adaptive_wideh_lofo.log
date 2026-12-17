@@ -1,0 +1,8 @@
+logistic {'constant': (0.409, 0.421), 'adaptive raw s0': (0.331, 0.317), 'adaptive raw s1': (0.635, 0.646), 'adaptive scalefree s0': (0.339, 0.323), 'adaptive scalefree s1': (0.459, 0.438)}
+triangular {'constant': (0.984, 0.986), 'adaptive raw s0': (0.99, 0.986), 'adaptive raw s1': (1.023, 1.005), 'adaptive scalefree s0': (0.983, 0.985), 'adaptive scalefree s1': (0.985, 0.986)}
+forced {'constant': (1.1, 1.099), 'adaptive raw s0': (1.387, 1.393), 'adaptive raw s1': (1.24, 1.246), 'adaptive scalefree s0': (1.582, 1.587), 'adaptive scalefree s1': (1.513, 1.52)}
+vanderpol {'constant': (0.778, 0.746), 'adaptive raw s0': (1.813, 1.465), 'adaptive raw s1': (2.361, 2.143), 'adaptive scalefree s0': (3.844, 1.527), 'adaptive scalefree s1': (3.635, 1.279)}
+lotka {'constant': (1.477, 1.781), 'adaptive raw s0': (1.704, 2.205), 'adaptive raw s1': (2.574, 1.836), 'adaptive scalefree s0': (1.228, 1.491), 'adaptive scalefree s1': (2.806, 5.348)}
+pendulum {'constant': (0.616, 0.577), 'adaptive raw s0': (0.903, 0.75), 'adaptive raw s1': (0.914, 0.745), 'adaptive scalefree s0': (0.7, 0.605), 'adaptive scalefree s1': (0.677, 0.556)}
+duffing {'constant': (2.065, 2.028), 'adaptive raw s0': (1.794, 1.699), 'adaptive raw s1': (1.899, 1.727), 'adaptive scalefree s0': (1.461, 1.741), 'adaptive scalefree s1': (1.942, 1.99)}
+brusselator {'constant': (0.57, 0.639), 'adaptive raw s0': (1.145, 0.361), 'adaptive raw s1': (2.03, 0.599), 'adaptive scalefree s0': (0.628, 0.616), 'adaptive scalefree s1': (0.61, 0.731)}

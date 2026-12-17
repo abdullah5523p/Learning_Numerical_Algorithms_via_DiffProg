@@ -1,0 +1,12 @@
+local hist s0          0.710 {'logi': 0.23, 'tria': 0.99, 'forc': 1.14, 'vand': 0.72, 'lotk': 0.48, 'pend': 0.5, 'duff': 1.58, 'brus': 0.91}
+bc hist s0             0.712 {'logi': 0.22, 'tria': 0.98, 'forc': 1.21, 'vand': 0.67, 'lotk': 0.43, 'pend': 0.51, 'duff': 1.51, 'brus': 1.16}
+local hist s1          0.714 {'logi': 0.22, 'tria': 1.0, 'forc': 1.13, 'vand': 0.74, 'lotk': 0.49, 'pend': 0.52, 'duff': 1.66, 'brus': 0.87}
+bc hist s1             0.704 {'logi': 0.21, 'tria': 0.99, 'forc': 1.2, 'vand': 0.68, 'lotk': 0.41, 'pend': 0.5, 'duff': 1.56, 'brus': 1.11}
+local hist+raw s0      0.643 {'logi': 0.23, 'tria': 1.0, 'forc': 1.14, 'vand': 0.78, 'lotk': 0.47, 'pend': 0.46, 'duff': 1.55, 'brus': 0.44}
+bc hist+raw s0         0.630 {'logi': 0.15, 'tria': 0.98, 'forc': 1.21, 'vand': 0.77, 'lotk': 0.41, 'pend': 0.41, 'duff': 1.0, 'brus': 1.03}
+local hist+raw s1      0.620 {'logi': 0.21, 'tria': 1.0, 'forc': 1.14, 'vand': 0.69, 'lotk': 0.49, 'pend': 0.44, 'duff': 1.52, 'brus': 0.4}
+bc hist+raw s1         0.655 {'logi': 0.16, 'tria': 0.98, 'forc': 1.22, 'vand': 0.84, 'lotk': 0.38, 'pend': 0.42, 'duff': 1.33, 'brus': 1.0}
+local scalefree s0     0.728 {'logi': 0.27, 'tria': 1.01, 'forc': 1.06, 'vand': 0.77, 'lotk': 0.55, 'pend': 0.6, 'duff': 1.71, 'brus': 0.64}
+bc scalefree s0        0.732 {'logi': 0.28, 'tria': 1.01, 'forc': 1.03, 'vand': 0.88, 'lotk': 0.69, 'pend': 0.65, 'duff': 1.9, 'brus': 0.38}
+local scalefree s1     0.732 {'logi': 0.28, 'tria': 1.01, 'forc': 1.03, 'vand': 0.88, 'lotk': 0.69, 'pend': 0.65, 'duff': 1.9, 'brus': 0.38}
+bc scalefree s1        0.732 {'logi': 0.28, 'tria': 1.01, 'forc': 1.03, 'vand': 0.88, 'lotk': 0.69, 'pend': 0.65, 'duff': 1.9, 'brus': 0.38}

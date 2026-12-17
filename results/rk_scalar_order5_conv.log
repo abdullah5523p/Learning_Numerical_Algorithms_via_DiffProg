@@ -1,0 +1,127 @@
+admissible grid fraction 0.8576923076923076
+== linear (T=1.0)
+   RK4                              slope  4.01  err@h=0.0250 3.83e-09  err@h=0.00313 9.05e-13
+   Ralston                          slope  4.01  err@h=0.0250 3.83e-09  err@h=0.00313 9.05e-13
+   min-|E| selector                 slope  4.01  err@h=0.0250 3.83e-09  err@h=0.00313 9.05e-13  roots found 0.00
+   root selector (order-5 attempt)  slope  4.01  err@h=0.0250 3.83e-09  err@h=0.00313 9.05e-13  roots found 0.00
+   Ralston + correction             slope  5.04  err@h=0.0250 2.92e-11  err@h=0.00313 1.02e-15
+   Dormand-Prince 5 (6 stages)      slope  5.08  err@h=0.0250 6.07e-12  err@h=0.00313 8.42e-16
+== logistic (T=1.0)
+   RK4                              slope  4.00  err@h=0.0250 1.30e-09  err@h=0.00313 3.18e-13
+   Ralston                          slope  4.00  err@h=0.0250 6.19e-10  err@h=0.00313 1.51e-13
+   min-|E| selector                 slope  5.76  err@h=0.0250 1.27e-11  err@h=0.00313 2.02e-15  roots found 1.00
+   root selector (order-5 attempt)  slope  5.79  err@h=0.0250 1.44e-11  err@h=0.00313 2.03e-15  roots found 1.00
+   Ralston + correction             slope  5.00  err@h=0.0250 1.06e-11  err@h=0.00313 2.81e-15
+   Dormand-Prince 5 (6 stages)      slope  5.10  err@h=0.0250 7.91e-13  err@h=0.00313 2.02e-15
+== quadratic (T=1.0)
+   RK4                              slope  4.00  err@h=0.0250 6.83e-09  err@h=0.00313 1.68e-12
+   Ralston                          slope  4.02  err@h=0.0250 1.87e-08  err@h=0.00313 4.29e-12
+   min-|E| selector                 slope  5.00  err@h=0.0250 1.29e-08  err@h=0.00313 4.00e-13  roots found 1.00
+   root selector (order-5 attempt)  slope  5.00  err@h=0.0250 1.29e-08  err@h=0.00313 4.00e-13  roots found 1.00
+   Ralston + correction             slope  5.08  err@h=0.0250 2.39e-09  err@h=0.00313 6.40e-14
+   Dormand-Prince 5 (6 stages)      slope  5.87  err@h=0.0250 1.13e-10  err@h=0.00313 1.98e-15
+== cubic (T=1.0)
+   RK4                              slope  3.73  err@h=0.0250 1.97e-09  err@h=0.00313 2.25e-12
+   Ralston                          slope  4.04  err@h=0.0250 8.56e-08  err@h=0.00313 1.85e-11
+   min-|E| selector                 slope  5.33  err@h=0.0250 1.62e-08  err@h=0.00313 1.97e-13  roots found 1.00
+   root selector (order-5 attempt)  slope  5.31  err@h=0.0250 1.62e-08  err@h=0.00313 2.04e-13  roots found 1.00
+   Ralston + correction             slope  5.10  err@h=0.0250 3.52e-08  err@h=0.00313 7.94e-13
+   Dormand-Prince 5 (6 stages)      slope  6.07  err@h=0.0250 3.60e-09  err@h=0.00313 1.69e-14
+== bistable (T=1.0)
+   RK4                              slope  4.01  err@h=0.0250 4.80e-11  err@h=0.00313 1.17e-14
+   Ralston                          slope  4.01  err@h=0.0250 3.15e-11  err@h=0.00313 7.75e-15
+   min-|E| selector                 slope  5.06  err@h=0.0250 4.64e-13  err@h=0.00313 2.21e-15  roots found 1.00
+   root selector (order-5 attempt)  slope  5.17  err@h=0.0250 3.68e-13  err@h=0.00313 2.21e-15  roots found 1.00
+   Ralston + correction             slope  5.05  err@h=0.0250 2.82e-13  err@h=0.00313 2.69e-15
+   Dormand-Prince 5 (6 stages)      slope  4.87  err@h=0.0250 2.92e-14  err@h=0.00313 2.21e-15
+== gompertz (T=1.0)
+   RK4                              slope  4.00  err@h=0.0250 3.94e-09  err@h=0.00313 9.67e-13
+   Ralston                          slope  4.00  err@h=0.0250 1.68e-09  err@h=0.00313 4.09e-13
+   min-|E| selector                 slope  5.63  err@h=0.0250 1.04e-10  err@h=0.00313 2.28e-15  roots found 1.00
+   root selector (order-5 attempt)  slope  5.64  err@h=0.0250 7.43e-11  err@h=0.00313 2.08e-15  roots found 1.00
+   Ralston + correction             slope  5.03  err@h=0.0250 8.16e-11  err@h=0.00313 3.80e-15
+   Dormand-Prince 5 (6 stages)      slope  5.22  err@h=0.0250 2.38e-12  err@h=0.00313 1.66e-15
+== sine (T=1.0)
+   RK4                              slope  4.02  err@h=0.0250 4.19e-08  err@h=0.00313 9.51e-12
+   Ralston                          slope  4.02  err@h=0.0250 3.48e-08  err@h=0.00313 7.85e-12
+   min-|E| selector                 slope  4.13  err@h=0.0250 6.72e-09  err@h=0.00313 1.05e-12  roots found 0.89
+   root selector (order-5 attempt)  slope  4.14  err@h=0.0250 6.91e-09  err@h=0.00313 1.04e-12  roots found 0.89
+   Ralston + correction             slope  5.04  err@h=0.0250 4.47e-10  err@h=0.00313 1.29e-14
+   Dormand-Prince 5 (6 stages)      slope  5.05  err@h=0.0250 1.38e-10  err@h=0.00313 3.90e-15
+== forced lin (T=1.0)
+   RK4                              slope  4.00  err@h=0.0250 7.26e-09  err@h=0.00313 1.77e-12
+   Ralston                          slope  4.00  err@h=0.0250 4.01e-09  err@h=0.00313 9.80e-13
+   min-|E| selector                 slope  5.29  err@h=0.0250 5.23e-10  err@h=0.00313 9.35e-15  roots found 1.00
+   root selector (order-5 attempt)  slope  5.48  err@h=0.0250 2.18e-10  err@h=0.00313 3.08e-15  roots found 1.00
+   Ralston + correction             slope  5.01  err@h=0.0250 1.69e-10  err@h=0.00313 5.07e-15
+   Dormand-Prince 5 (6 stages)      slope  4.98  err@h=0.0250 1.03e-11  err@h=0.00313 8.98e-16
+== riccati (T=1.0)
+   RK4                              slope  3.99  err@h=0.0250 8.81e-09  err@h=0.00313 2.15e-12
+   Ralston                          slope  3.99  err@h=0.0250 4.41e-08  err@h=0.00313 1.10e-11
+   min-|E| selector                 slope  5.15  err@h=0.0250 1.24e-08  err@h=0.00313 2.23e-13  roots found 1.00
+   root selector (order-5 attempt)  slope  5.15  err@h=0.0250 7.89e-09  err@h=0.00313 2.39e-13  roots found 1.00
+   Ralston + correction             slope  4.96  err@h=0.0250 9.83e-09  err@h=0.00313 3.39e-13
+   Dormand-Prince 5 (6 stages)      slope  6.23  err@h=0.0250 7.15e-11  err@h=0.00313 2.35e-15
+== linear (T=3.0)
+   RK4                              slope  4.02  err@h=0.0250 3.76e-10  err@h=0.00625 1.43e-12
+   Ralston                          slope  4.02  err@h=0.0250 3.76e-10  err@h=0.00625 1.43e-12
+   min-|E| selector                 slope  4.02  err@h=0.0250 3.76e-10  err@h=0.00625 1.43e-12  roots found 0.00
+   root selector (order-5 attempt)  slope  4.02  err@h=0.0250 3.76e-10  err@h=0.00625 1.43e-12  roots found 0.00
+   Ralston + correction             slope  5.08  err@h=0.0250 2.50e-12  err@h=0.00625 2.40e-15
+   Dormand-Prince 5 (6 stages)      slope  5.15  err@h=0.0250 5.18e-13  err@h=0.00625 4.67e-16
+== logistic (T=3.0)
+   RK4                              slope  4.01  err@h=0.0250 6.68e-10  err@h=0.00625 2.57e-12
+   Ralston                          slope  4.01  err@h=0.0250 4.66e-10  err@h=0.00625 1.79e-12
+   min-|E| selector                 slope  5.10  err@h=0.0250 4.02e-12  err@h=0.00625 4.74e-15  roots found 1.00
+   root selector (order-5 attempt)  slope  5.06  err@h=0.0250 4.14e-12  err@h=0.00625 4.76e-15  roots found 1.00
+   Ralston + correction             slope  5.12  err@h=0.0250 8.65e-13  err@h=0.00625 1.59e-15
+   Dormand-Prince 5 (6 stages)      slope  5.01  err@h=0.0250 5.27e-13  err@h=0.00625 1.58e-15
+== quadratic (T=3.0)
+   RK4                              slope  4.00  err@h=0.0250 1.22e-09  err@h=0.00625 4.81e-12
+   Ralston                          slope  4.04  err@h=0.0250 3.34e-09  err@h=0.00625 1.24e-11
+   min-|E| selector                 slope  4.99  err@h=0.0250 2.19e-09  err@h=0.00625 2.18e-12  roots found 1.00
+   root selector (order-5 attempt)  slope  4.99  err@h=0.0250 2.19e-09  err@h=0.00625 2.18e-12  roots found 1.00
+   Ralston + correction             slope  5.08  err@h=0.0250 4.04e-10  err@h=0.00625 3.54e-13
+   Dormand-Prince 5 (6 stages)      slope  5.86  err@h=0.0250 1.90e-11  err@h=0.00625 8.81e-15
+== cubic (T=3.0)
+   RK4                              slope  3.03  err@h=0.0250 4.78e-10  err@h=0.00625 7.16e-12
+   Ralston                          slope  4.07  err@h=0.0250 1.88e-08  err@h=0.00625 6.62e-11
+   min-|E| selector                 slope  5.54  err@h=0.0250 3.52e-09  err@h=0.00625 1.64e-12  roots found 1.00
+   root selector (order-5 attempt)  slope  5.53  err@h=0.0250 3.52e-09  err@h=0.00625 1.66e-12  roots found 1.00
+   Ralston + correction             slope  5.19  err@h=0.0250 7.66e-09  err@h=0.00625 5.78e-12
+   Dormand-Prince 5 (6 stages)      slope  6.07  err@h=0.0250 7.82e-10  err@h=0.00625 1.74e-13
+== bistable (T=3.0)
+   RK4                              slope  4.01  err@h=0.0250 1.07e-10  err@h=0.00625 4.12e-13
+   Ralston                          slope  4.01  err@h=0.0250 6.66e-11  err@h=0.00625 2.58e-13
+   min-|E| selector                 slope  5.18  err@h=0.0250 5.67e-13  err@h=0.00625 2.31e-15  roots found 1.00
+   root selector (order-5 attempt)  slope  5.09  err@h=0.0250 5.89e-13  err@h=0.00625 2.24e-15  roots found 1.00
+   Ralston + correction             slope  5.03  err@h=0.0250 6.92e-13  err@h=0.00625 5.42e-15
+   Dormand-Prince 5 (6 stages)      slope  4.88  err@h=0.0250 5.55e-14  err@h=0.00625 2.23e-15
+== gompertz (T=3.0)
+   RK4                              slope  4.01  err@h=0.0250 6.27e-10  err@h=0.00625 2.43e-12
+   Ralston                          slope  4.01  err@h=0.0250 4.36e-10  err@h=0.00625 1.68e-12
+   min-|E| selector                 slope  4.94  err@h=0.0250 7.30e-12  err@h=0.00625 8.08e-15  roots found 0.99
+   root selector (order-5 attempt)  slope  5.21  err@h=0.0250 7.88e-12  err@h=0.00625 8.33e-15  roots found 0.99
+   Ralston + correction             slope  5.03  err@h=0.0250 6.30e-12  err@h=0.00625 6.40e-15
+   Dormand-Prince 5 (6 stages)      slope  5.06  err@h=0.0250 4.49e-13  err@h=0.00625 1.08e-15
+== sine (T=3.0)
+   RK4                              slope  4.02  err@h=0.0250 4.12e-10  err@h=0.00625 1.57e-12
+   Ralston                          slope  4.02  err@h=0.0250 3.42e-10  err@h=0.00625 1.30e-12
+   min-|E| selector                 slope  4.06  err@h=0.0250 8.43e-11  err@h=0.00625 3.04e-13  roots found 0.40
+   root selector (order-5 attempt)  slope  4.06  err@h=0.0250 8.44e-11  err@h=0.00625 3.03e-13  roots found 0.40
+   Ralston + correction             slope  5.07  err@h=0.0250 2.09e-12  err@h=0.00625 2.01e-15
+   Dormand-Prince 5 (6 stages)      slope  5.12  err@h=0.0250 5.25e-13  err@h=0.00625 4.93e-16
+== forced lin (T=3.0)
+   RK4                              slope  4.00  err@h=0.0250 6.24e-09  err@h=0.00625 2.43e-11
+   Ralston                          slope  4.00  err@h=0.0250 3.25e-09  err@h=0.00625 1.26e-11
+   min-|E| selector                 slope  5.22  err@h=0.0250 4.56e-10  err@h=0.00625 3.29e-13  roots found 1.00
+   root selector (order-5 attempt)  slope  5.26  err@h=0.0250 1.47e-10  err@h=0.00625 8.23e-14  roots found 1.00
+   Ralston + correction             slope  5.01  err@h=0.0250 1.35e-10  err@h=0.00625 1.30e-13
+   Dormand-Prince 5 (6 stages)      slope  5.01  err@h=0.0250 1.00e-11  err@h=0.00625 9.61e-15
+== riccati (T=3.0)
+   RK4                              slope   nan  err@h=0.0250 nan  err@h=0.00625 nan
+   Ralston                          slope   nan  err@h=0.0250 nan  err@h=0.00625 nan
+   min-|E| selector                 slope   nan  err@h=0.0250 nan  err@h=0.00625 nan  roots found 0.88
+   root selector (order-5 attempt)  slope   nan  err@h=0.0250 nan  err@h=0.00625 nan  roots found 0.88
+   Ralston + correction             slope   nan  err@h=0.0250 nan  err@h=0.00625 nan
+   Dormand-Prince 5 (6 stages)      slope   nan  err@h=0.0250 nan  err@h=0.00625 nan

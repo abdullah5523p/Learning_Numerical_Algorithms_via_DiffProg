@@ -1,0 +1,594 @@
+{
+ "nb05 triangular cubic, N=1": {
+  "1": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "2": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "3": {
+   "rank": 1,
+   "trees": 2,
+   "cond": 1.0
+  },
+  "4": {
+   "rank": 1,
+   "trees": 4,
+   "cond": 1.0
+  },
+  "5": {
+   "rank": 0,
+   "trees": 9,
+   "cond": Infinity
+  },
+  "6": {
+   "rank": 0,
+   "trees": 20,
+   "cond": Infinity
+  },
+  "joint5": {
+   "rank": 4,
+   "trees": 17,
+   "cond": 2.0
+  }
+ },
+ "nb05 N=2": {
+  "1": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "2": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "3": {
+   "rank": 2,
+   "trees": 2,
+   "cond": 1.5008661311406122
+  },
+  "4": {
+   "rank": 2,
+   "trees": 4,
+   "cond": 1.3450458437442756
+  },
+  "5": {
+   "rank": 0,
+   "trees": 9,
+   "cond": Infinity
+  },
+  "6": {
+   "rank": 0,
+   "trees": 20,
+   "cond": Infinity
+  },
+  "joint5": {
+   "rank": 6,
+   "trees": 17,
+   "cond": 2.0468217400921365
+  }
+ },
+ "nb05 N=4": {
+  "1": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "2": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "3": {
+   "rank": 2,
+   "trees": 2,
+   "cond": 1.045451863288733
+  },
+  "4": {
+   "rank": 4,
+   "trees": 4,
+   "cond": 5.900437691209787
+  },
+  "5": {
+   "rank": 0,
+   "trees": 9,
+   "cond": Infinity
+  },
+  "6": {
+   "rank": 0,
+   "trees": 20,
+   "cond": Infinity
+  },
+  "joint5": {
+   "rank": 8,
+   "trees": 17,
+   "cond": 5.900437691209791
+  }
+ },
+ "nb05 N=32": {
+  "1": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "2": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "3": {
+   "rank": 2,
+   "trees": 2,
+   "cond": 1.0029651905645858
+  },
+  "4": {
+   "rank": 4,
+   "trees": 4,
+   "cond": 2.9594590144038357
+  },
+  "5": {
+   "rank": 0,
+   "trees": 9,
+   "cond": Infinity
+  },
+  "6": {
+   "rank": 0,
+   "trees": 20,
+   "cond": Infinity
+  },
+  "joint5": {
+   "rank": 8,
+   "trees": 17,
+   "cond": 2.959459014403835
+  }
+ },
+ "nb05 N=32 linear terms only": {
+  "1": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "2": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "3": {
+   "rank": 1,
+   "trees": 2,
+   "cond": 1.0
+  },
+  "4": {
+   "rank": 1,
+   "trees": 4,
+   "cond": 1.0
+  },
+  "5": {
+   "rank": 0,
+   "trees": 9,
+   "cond": Infinity
+  },
+  "6": {
+   "rank": 0,
+   "trees": 20,
+   "cond": Infinity
+  },
+  "joint5": {
+   "rank": 4,
+   "trees": 17,
+   "cond": 1.0000000000000002
+  }
+ },
+ "nb06 rotation (linear)": {
+  "1": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "2": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "3": {
+   "rank": 1,
+   "trees": 2,
+   "cond": 1.0
+  },
+  "4": {
+   "rank": 1,
+   "trees": 4,
+   "cond": 1.0
+  },
+  "5": {
+   "rank": 1,
+   "trees": 9,
+   "cond": 1.0
+  },
+  "6": {
+   "rank": 1,
+   "trees": 20,
+   "cond": 1.0
+  },
+  "joint5": {
+   "rank": 5,
+   "trees": 17,
+   "cond": 67.93324123823456
+  }
+ },
+ "nb06 logistic": {
+  "1": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "2": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "3": {
+   "rank": 2,
+   "trees": 2,
+   "cond": 3.909978843917414
+  },
+  "4": {
+   "rank": 2,
+   "trees": 4,
+   "cond": 4.477843372220453
+  },
+  "5": {
+   "rank": 3,
+   "trees": 9,
+   "cond": 12.906014464896055
+  },
+  "6": {
+   "rank": 3,
+   "trees": 20,
+   "cond": 14.661377491232866
+  },
+  "joint5": {
+   "rank": 9,
+   "trees": 17,
+   "cond": 272.29552463488073
+  }
+ },
+ "nb06 triangular": {
+  "1": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "2": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "3": {
+   "rank": 2,
+   "trees": 2,
+   "cond": 1.8540901095791875
+  },
+  "4": {
+   "rank": 3,
+   "trees": 4,
+   "cond": 41.072897338613
+  },
+  "5": {
+   "rank": 4,
+   "trees": 9,
+   "cond": 502.83043460520975
+  },
+  "6": {
+   "rank": 5,
+   "trees": 20,
+   "cond": 6906.612515889964
+  },
+  "joint5": {
+   "rank": 11,
+   "trees": 17,
+   "cond": 37322.80929341544
+  }
+ },
+ "nb06 forced (linear, nonautonomous)": {
+  "1": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "2": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "3": {
+   "rank": 2,
+   "trees": 2,
+   "cond": 1.0103700397915725
+  },
+  "4": {
+   "rank": 3,
+   "trees": 4,
+   "cond": 2.2642225057365155
+  },
+  "5": {
+   "rank": 4,
+   "trees": 9,
+   "cond": 3.4982871240187787
+  },
+  "6": {
+   "rank": 5,
+   "trees": 20,
+   "cond": 5.940775026466194
+  },
+  "joint5": {
+   "rank": 11,
+   "trees": 17,
+   "cond": 1489.5449884359211
+  }
+ },
+ "nb06 all four": {
+  "1": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "2": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "3": {
+   "rank": 2,
+   "trees": 2,
+   "cond": 1.10854449314633
+  },
+  "4": {
+   "rank": 4,
+   "trees": 4,
+   "cond": 2.422803085459229
+  },
+  "5": {
+   "rank": 7,
+   "trees": 9,
+   "cond": 60.33847835739022
+  },
+  "6": {
+   "rank": 9,
+   "trees": 20,
+   "cond": 711.3600722629917
+  },
+  "joint5": {
+   "rank": 15,
+   "trees": 17,
+   "cond": 84.68387008144572
+  }
+ },
+ "scalar logistic": {
+  "1": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "2": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "3": {
+   "rank": 2,
+   "trees": 2,
+   "cond": 2.3333405915395806
+  },
+  "4": {
+   "rank": 2,
+   "trees": 4,
+   "cond": 5.744701057558175
+  },
+  "5": {
+   "rank": 3,
+   "trees": 9,
+   "cond": 14.62254231353944
+  },
+  "6": {
+   "rank": 3,
+   "trees": 20,
+   "cond": 31.453927591920134
+  },
+  "joint5": {
+   "rank": 9,
+   "trees": 17,
+   "cond": 62.26022901569708
+  }
+ },
+ "scalar riccati (nonautonomous)": {
+  "1": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "2": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "3": {
+   "rank": 2,
+   "trees": 2,
+   "cond": 1.0102432802179049
+  },
+  "4": {
+   "rank": 4,
+   "trees": 4,
+   "cond": 4.8405151899842656
+  },
+  "5": {
+   "rank": 7,
+   "trees": 9,
+   "cond": 15.184564989362562
+  },
+  "6": {
+   "rank": 11,
+   "trees": 20,
+   "cond": 124.1455131048883
+  },
+  "joint5": {
+   "rank": 15,
+   "trees": 17,
+   "cond": 463.04292530861755
+  }
+ },
+ "suite: rotation": {
+  "1": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "2": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "3": {
+   "rank": 1,
+   "trees": 2,
+   "cond": 1.0
+  },
+  "4": {
+   "rank": 1,
+   "trees": 4,
+   "cond": 1.0
+  },
+  "5": {
+   "rank": 1,
+   "trees": 9,
+   "cond": 1.0
+  },
+  "6": {
+   "rank": 1,
+   "trees": 20,
+   "cond": 1.0
+  },
+  "joint5": {
+   "rank": 5,
+   "trees": 17,
+   "cond": 51.89989968009808
+  }
+ },
+ "suite: van der Pol": {
+  "1": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "2": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "3": {
+   "rank": 2,
+   "trees": 2,
+   "cond": 7.717442146359928
+  },
+  "4": {
+   "rank": 4,
+   "trees": 4,
+   "cond": 29.182099433529256
+  },
+  "5": {
+   "rank": 8,
+   "trees": 9,
+   "cond": 859.1090540937037
+  },
+  "6": {
+   "rank": 17,
+   "trees": 20,
+   "cond": 37541.67516806227
+  },
+  "joint5": {
+   "rank": 16,
+   "trees": 17,
+   "cond": 2205.577111202384
+  }
+ },
+ "suite: Brusselator": {
+  "1": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "2": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "3": {
+   "rank": 2,
+   "trees": 2,
+   "cond": 2.173719079908946
+  },
+  "4": {
+   "rank": 4,
+   "trees": 4,
+   "cond": 8.473124649026802
+  },
+  "5": {
+   "rank": 8,
+   "trees": 9,
+   "cond": 112.43657555339033
+  },
+  "6": {
+   "rank": 17,
+   "trees": 20,
+   "cond": 22595.702744671253
+  },
+  "joint5": {
+   "rank": 16,
+   "trees": 17,
+   "cond": 991.1509429741108
+  }
+ },
+ "suite: all 8 families": {
+  "1": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "2": {
+   "rank": 1,
+   "trees": 1,
+   "cond": 1.0
+  },
+  "3": {
+   "rank": 2,
+   "trees": 2,
+   "cond": 3.181090449201091
+  },
+  "4": {
+   "rank": 4,
+   "trees": 4,
+   "cond": 23.332637919765357
+  },
+  "5": {
+   "rank": 9,
+   "trees": 9,
+   "cond": 533.6985373370195
+  },
+  "6": {
+   "rank": 20,
+   "trees": 20,
+   "cond": 42794.7593819139
+  },
+  "joint5": {
+   "rank": 17,
+   "trees": 17,
+   "cond": 2358.3315115203436
+  }
+ }
+}

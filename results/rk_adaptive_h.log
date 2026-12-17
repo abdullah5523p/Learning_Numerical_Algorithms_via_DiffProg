@@ -1,0 +1,32 @@
+logistic
+   err 1e-04: RKF4(5): 40, Merson 4(3): -, RK4 doubling: -, free selector + step control: -, Dormand-Prince 5(4): -
+   err 1e-06: RKF4(5): 90, Merson 4(3): 74, RK4 doubling: 126, free selector + step control: 95, Dormand-Prince 5(4): 58
+   err 1e-08: RKF4(5): 229, Merson 4(3): 237, RK4 doubling: 352, free selector + step control: 238, Dormand-Prince 5(4): 116
+triangular
+   err 1e-04: RKF4(5): -, Merson 4(3): -, RK4 doubling: -, free selector + step control: -, Dormand-Prince 5(4): -
+   err 1e-06: RKF4(5): 92, Merson 4(3): 66, RK4 doubling: 126, free selector + step control: 103, Dormand-Prince 5(4): 63
+   err 1e-08: RKF4(5): 250, Merson 4(3): 221, RK4 doubling: 354, free selector + step control: 266, Dormand-Prince 5(4): 132
+forced
+   err 1e-04: RKF4(5): 43, Merson 4(3): -, RK4 doubling: -, free selector + step control: -, Dormand-Prince 5(4): -
+   err 1e-06: RKF4(5): 100, Merson 4(3): 112, RK4 doubling: 155, free selector + step control: 107, Dormand-Prince 5(4): 65
+   err 1e-08: RKF4(5): 276, Merson 4(3): 325, RK4 doubling: 415, free selector + step control: 247, Dormand-Prince 5(4): 140
+vanderpol
+   err 1e-04: RKF4(5): 153, Merson 4(3): 161, RK4 doubling: 294, free selector + step control: 149, Dormand-Prince 5(4): 167
+   err 1e-06: RKF4(5): 453, Merson 4(3): 472, RK4 doubling: 750, free selector + step control: 473, Dormand-Prince 5(4): 322
+   err 1e-08: RKF4(5): -, Merson 4(3): 1434, RK4 doubling: -, free selector + step control: -, Dormand-Prince 5(4): 607
+lotka
+   err 1e-04: RKF4(5): 76, Merson 4(3): 74, RK4 doubling: 125, free selector + step control: 85, Dormand-Prince 5(4): 71
+   err 1e-06: RKF4(5): 192, Merson 4(3): 195, RK4 doubling: 310, free selector + step control: 216, Dormand-Prince 5(4): 137
+   err 1e-08: RKF4(5): 558, Merson 4(3): 566, RK4 doubling: 912, free selector + step control: 581, Dormand-Prince 5(4): 268
+pendulum
+   err 1e-04: RKF4(5): 91, Merson 4(3): 85, RK4 doubling: 151, free selector + step control: 98, Dormand-Prince 5(4): 73
+   err 1e-06: RKF4(5): 206, Merson 4(3): 233, RK4 doubling: 397, free selector + step control: 254, Dormand-Prince 5(4): 142
+   err 1e-08: RKF4(5): 616, Merson 4(3): 698, RK4 doubling: -, free selector + step control: -, Dormand-Prince 5(4): 286
+duffing
+   err 1e-04: RKF4(5): 139, Merson 4(3): 110, RK4 doubling: 196, free selector + step control: 140, Dormand-Prince 5(4): 94
+   err 1e-06: RKF4(5): 358, Merson 4(3): 300, RK4 doubling: 498, free selector + step control: 341, Dormand-Prince 5(4): 191
+   err 1e-08: RKF4(5): -, Merson 4(3): 912, RK4 doubling: -, free selector + step control: -, Dormand-Prince 5(4): 437
+brusselator
+   err 1e-04: RKF4(5): 90, Merson 4(3): 83, RK4 doubling: 126, free selector + step control: -, Dormand-Prince 5(4): 88
+   err 1e-06: RKF4(5): 212, Merson 4(3): 233, RK4 doubling: 329, free selector + step control: 219, Dormand-Prince 5(4): 170
+   err 1e-08: RKF4(5): 610, Merson 4(3): 665, RK4 doubling: 943, free selector + step control: 594, Dormand-Prince 5(4): 346

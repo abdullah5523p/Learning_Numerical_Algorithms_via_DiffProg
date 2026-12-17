@@ -1,0 +1,44 @@
+  projected (per order)              seed 0: max|r| 5.2e-08 per order [1.e-11 8.e-13 5.e-08 2.e-08] nfev 64 slope 4.000565341002043
+  projected (per order)              seed 1: max|r| 5.2e-08 per order [1.e-11 7.e-14 5.e-08 2.e-08] nfev 77 slope 4.000572518520213
+  projected (per order)              seed 2: max|r| 5.1e-08 per order [1.e-11 1.e-11 5.e-08 2.e-08] nfev 52 slope 4.000630284387099
+  projected (per order)              seed 3: max|r| 5.2e-08 per order [1.e-11 5.e-14 5.e-08 2.e-08] nfev 68 slope 4.000568880165728
+  projected (per order)              seed 4: max|r| 5.0e-08 per order [1.e-11 8.e-13 5.e-08 2.e-08] nfev 82 slope 4.000551818671308
+  projected (per order)              seed 5: max|r| 5.3e-08 per order [1.e-11 7.e-13 5.e-08 2.e-08] nfev 55 slope 4.000574241527017
+  projected (per order)              seed 6: max|r| 5.3e-08 per order [1.e-11 8.e-13 5.e-08 2.e-08] nfev 57 slope 4.000572691584758
+  projected (per order)              seed 7: max|r| 5.2e-08 per order [1.e-11 9.e-13 5.e-08 2.e-08] nfev 68 slope 4.000568547255656
+  projected (per order)              seed 8: max|r| 5.2e-08 per order [1.e-11 8.e-13 5.e-08 2.e-08] nfev 61 slope 4.000565812586829
+  projected (per order)              seed 9: max|r| 5.0e-08 per order [1.e-11 2.e-12 5.e-08 1.e-08] nfev 518 slope 4.000541895899579
+projected (per order): recovered 10/10
+  conventional |h|^-s                seed 0: max|r| 3.5e-04 per order [3.e-07 2.e-07 8.e-05 3.e-04] nfev 800 slope None
+  conventional |h|^-s                seed 1: max|r| 2.4e-03 per order [3.e-07 4.e-07 1.e-04 2.e-03] nfev 800 slope None
+  conventional |h|^-s                seed 2: max|r| 7.0e-02 per order [4.e-07 4.e-05 2.e-03 7.e-02] nfev 800 slope None
+  conventional |h|^-s                seed 3: max|r| 3.6e-02 per order [3.e-07 4.e-06 7.e-05 4.e-02] nfev 800 slope None
+  conventional |h|^-s                seed 4: max|r| 4.3e-04 per order [3.e-07 1.e-07 7.e-05 4.e-04] nfev 800 slope None
+  conventional |h|^-s                seed 5: max|r| 1.2e-03 per order [3.e-07 3.e-07 9.e-05 1.e-03] nfev 800 slope None
+  conventional |h|^-s                seed 6: max|r| 5.0e-04 per order [3.e-07 7.e-08 7.e-05 5.e-04] nfev 800 slope None
+  conventional |h|^-s                seed 7: max|r| 3.9e-04 per order [3.e-07 2.e-07 1.e-04 4.e-04] nfev 800 slope None
+  conventional |h|^-s                seed 8: max|r| 3.3e-04 per order [3.e-07 2.e-07 8.e-05 3.e-04] nfev 670 slope None
+  conventional |h|^-s                seed 9: max|r| 2.4e-03 per order [3.e-07 2.e-07 1.e-04 2.e-03] nfev 800 slope None
+conventional |h|^-s: recovered 0/10
+  conventional, positive h only      seed 0: max|r| 5.0e-03 per order [9.e-07 3.e-05 5.e-04 5.e-03] nfev 800 slope None
+  conventional, positive h only      seed 1: max|r| 4.7e-03 per order [9.e-07 3.e-05 4.e-04 5.e-03] nfev 774 slope None
+  conventional, positive h only      seed 2: max|r| 4.7e-03 per order [9.e-07 3.e-05 4.e-04 5.e-03] nfev 688 slope None
+  conventional, positive h only      seed 3: max|r| 3.9e-03 per order [9.e-07 3.e-05 5.e-04 4.e-03] nfev 800 slope None
+  conventional, positive h only      seed 4: max|r| 1.0e-02 per order [9.e-07 3.e-05 5.e-04 1.e-02] nfev 800 slope None
+  conventional, positive h only      seed 5: max|r| 4.6e-03 per order [9.e-07 3.e-05 5.e-04 5.e-03] nfev 800 slope None
+  conventional, positive h only      seed 6: max|r| 3.2e-03 per order [9.e-07 3.e-05 4.e-04 3.e-03] nfev 800 slope None
+  conventional, positive h only      seed 7: max|r| 3.3e-03 per order [9.e-07 3.e-05 4.e-04 3.e-03] nfev 800 slope None
+  conventional, positive h only      seed 8: max|r| 2.8e-02 per order [2.e-07 2.e-05 2.e-03 3.e-02] nfev 601 slope None
+  conventional, positive h only      seed 9: max|r| 5.6e-03 per order [8.e-07 3.e-05 5.e-04 6.e-03] nfev 800 slope None
+conventional, positive h only: recovered 0/10
+  direct order conditions (oracle)   seed 0: max|r| 1.7e-14 per order [0.e+00 6.e-15 2.e-14 1.e-14] nfev 53 slope 4.0005776488625155
+  direct order conditions (oracle)   seed 1: max|r| 8.8e-06 per order [3.e-13 3.e-07 7.e-06 9.e-06] nfev 800 slope None
+  direct order conditions (oracle)   seed 2: max|r| 1.0e-05 per order [4.e-13 3.e-07 8.e-06 1.e-05] nfev 800 slope None
+  direct order conditions (oracle)   seed 3: max|r| 7.2e-06 per order [2.e-13 7.e-08 6.e-06 7.e-06] nfev 800 slope None
+  direct order conditions (oracle)   seed 4: max|r| 2.6e-05 per order [6.e-14 2.e-07 6.e-07 3.e-05] nfev 800 slope None
+  direct order conditions (oracle)   seed 5: max|r| 1.4e-14 per order [1.e-16 6.e-15 1.e-14 1.e-14] nfev 59 slope 4.000577648795351
+  direct order conditions (oracle)   seed 6: max|r| 1.3e-14 per order [0.e+00 3.e-15 1.e-14 1.e-14] nfev 56 slope 4.000577649198327
+  direct order conditions (oracle)   seed 7: max|r| 2.8e-14 per order [0.e+00 1.e-14 3.e-14 2.e-14] nfev 56 slope 4.0005776655998595
+  direct order conditions (oracle)   seed 8: max|r| 1.9e-12 per order [1.e-16 7.e-14 2.e-12 2.e-12] nfev 327 slope 4.00057780702087
+  direct order conditions (oracle)   seed 9: max|r| 8.8e-06 per order [2.e-13 3.e-07 7.e-06 9.e-06] nfev 800 slope None
+direct order conditions (oracle): recovered 5/10

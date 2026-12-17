@@ -1,0 +1,78 @@
+
+c2 = c3
+  s=0.20 side=+1  coef@1e-5=8.3e+04  disp 1e-4->1e-5: 1.98->1.98  worst-family ratio 3.37  log10 growth/decade +0.00
+  s=0.20 side=-1  coef@1e-5=8.3e+04  disp 1e-4->1e-5: 1.98->1.98  worst-family ratio 3.37  log10 growth/decade -0.00
+  s=0.30 side=+1  coef@1e-5=4.1e+04  disp 1e-4->1e-5: 1.98->1.98  worst-family ratio 1.23  log10 growth/decade +0.00
+  s=0.30 side=-1  coef@1e-5=4.1e+04  disp 1e-4->1e-5: 1.98->1.98  worst-family ratio 1.23  log10 growth/decade -0.00
+  s=0.70 side=+1  coef@1e-5=1.1e+04  disp 1e-4->1e-5: 2.03->2.03  worst-family ratio 2.71  log10 growth/decade -0.00
+  s=0.70 side=-1  coef@1e-5=1.1e+04  disp 1e-4->1e-5: 2.03->2.03  worst-family ratio 2.71  log10 growth/decade +0.00
+
+c3 = 0
+  s=0.20 side=+1  coef@1e-5=1.1e+05  disp 1e-4->1e-5: 1.98->1.98  worst-family ratio 4.83  log10 growth/decade +0.00
+  s=0.20 side=-1  coef@1e-5=1.1e+05  disp 1e-4->1e-5: 1.98->1.98  worst-family ratio 4.83  log10 growth/decade -0.00
+  s=0.30 side=+1  coef@1e-5=5.2e+04  disp 1e-4->1e-5: 1.97->1.97  worst-family ratio 1.65  log10 growth/decade +0.00
+  s=0.30 side=-1  coef@1e-5=5.2e+04  disp 1e-4->1e-5: 1.97->1.97  worst-family ratio 1.65  log10 growth/decade -0.00
+  s=0.70 side=+1  coef@1e-5=8.6e+04  disp 1e-4->1e-5: 1.8->1.8  worst-family ratio 23.6  log10 growth/decade +0.00
+  s=0.70 side=-1  coef@1e-5=8.6e+04  disp 1e-4->1e-5: 1.8->1.8  worst-family ratio 23.6  log10 growth/decade -0.00
+
+c2 = 0
+  s=0.30 side=+1  coef@1e-5=8.0e+04  disp 1e-4->1e-5: 1.98->1.98  worst-family ratio 9.77  log10 growth/decade +0.00
+  s=0.30 side=-1  coef@1e-5=8.0e+04  disp 1e-4->1e-5: 1.98->1.98  worst-family ratio 9.77  log10 growth/decade -0.00
+  s=0.60 side=+1  coef@1e-5=6.1e+04  disp 1e-4->1e-5: 1.98->1.98  worst-family ratio 8.09  log10 growth/decade +0.00
+  s=0.60 side=-1  coef@1e-5=6.1e+04  disp 1e-4->1e-5: 1.98->1.98  worst-family ratio 8.09  log10 growth/decade -0.00
+  s=0.80 side=+1  coef@1e-5=1.8e+05  disp 1e-4->1e-5: 1.99->1.99  worst-family ratio 10.1  log10 growth/decade +0.00
+  s=0.80 side=-1  coef@1e-5=1.7e+05  disp 1e-4->1e-5: 1.99->1.99  worst-family ratio 10.1  log10 growth/decade -0.00
+
+c2 = 1/2
+  s=0.20 side=+1  coef@1e-5=3.0e+03  disp 1e-4->1e-5: 125->1.25e+03  worst-family ratio 2.16e+06  log10 growth/decade +2.02
+  s=0.20 side=-1  coef@1e-5=3.0e+03  disp 1e-4->1e-5: 125->1.25e+03  worst-family ratio 1.88e+06  log10 growth/decade +1.98
+  s=0.70 side=+1  coef@1e-5=7.0e+03  disp 1e-4->1e-5: 292->2.92e+03  worst-family ratio 6.31e+07  log10 growth/decade +1.88
+  s=0.70 side=-1  coef@1e-5=7.0e+03  disp 1e-4->1e-5: 291->2.92e+03  worst-family ratio 1.21e+08  log10 growth/decade +2.13
+  s=0.90 side=+1  coef@1e-5=1.8e+04  disp 1e-4->1e-5: 751->7.5e+03  worst-family ratio 3.37e+78  log10 growth/decade +70.91
+  s=0.90 side=-1  coef@1e-5=1.8e+04  disp 1e-4->1e-5: 749->7.5e+03  worst-family ratio 2.63e+09  log10 growth/decade +1.59
+
+c2 = 1
+  s=0.20 side=+1  coef@1e-5=6.3e+03  disp 1e-4->1e-5: 2.05->2.05  worst-family ratio 23  log10 growth/decade -0.00
+  s=0.20 side=-1  coef@1e-5=6.3e+03  disp 1e-4->1e-5: 2.05->2.05  worst-family ratio 23  log10 growth/decade +0.00
+  s=0.30 side=+1  coef@1e-5=4.8e+03  disp 1e-4->1e-5: 2.05->2.05  worst-family ratio 19.3  log10 growth/decade -0.00
+  s=0.30 side=-1  coef@1e-5=4.8e+03  disp 1e-4->1e-5: 2.05->2.05  worst-family ratio 19.3  log10 growth/decade +0.00
+  s=0.70 side=+1  coef@1e-5=1.1e+04  disp 1e-4->1e-5: 2.05->2.05  worst-family ratio 10.5  log10 growth/decade -0.00
+  s=0.70 side=-1  coef@1e-5=1.1e+04  disp 1e-4->1e-5: 2.05->2.05  worst-family ratio 10.5  log10 growth/decade +0.00
+  s=0.90 side=+1  coef@1e-5=6.7e+04  disp 1e-4->1e-5: 2.05->2.05  worst-family ratio 9.89  log10 growth/decade -0.00
+  s=0.90 side=-1  coef@1e-5=6.7e+04  disp 1e-4->1e-5: 2.05->2.05  worst-family ratio 9.89  log10 growth/decade +0.00
+
+c3 = 1
+  s=0.20 side=+1  coef@1e-5=6.3e+03  disp 1e-4->1e-5: 1.97->1.96  worst-family ratio 6.46  log10 growth/decade -0.00
+  s=0.20 side=-1  coef@1e-5=6.3e+03  disp 1e-4->1e-5: 1.96->1.96  worst-family ratio 6.46  log10 growth/decade +0.00
+  s=0.30 side=+1  coef@1e-5=4.8e+03  disp 1e-4->1e-5: 1.94->1.94  worst-family ratio 3.74  log10 growth/decade -0.00
+  s=0.30 side=-1  coef@1e-5=4.8e+03  disp 1e-4->1e-5: 1.94->1.94  worst-family ratio 3.74  log10 growth/decade +0.00
+  s=0.70 side=+1  coef@1e-5=1.1e+04  disp 1e-4->1e-5: 2.1->2.1  worst-family ratio 1.95  log10 growth/decade +0.00
+  s=0.70 side=-1  coef@1e-5=1.1e+04  disp 1e-4->1e-5: 2.1->2.1  worst-family ratio 1.95  log10 growth/decade -0.00
+  s=0.90 side=+1  coef@1e-5=6.7e+04  disp 1e-4->1e-5: 2.05->2.05  worst-family ratio 6.68  log10 growth/decade -0.00
+  s=0.90 side=-1  coef@1e-5=6.7e+04  disp 1e-4->1e-5: 2.05->2.05  worst-family ratio 6.68  log10 growth/decade +0.00
+
+D = 0
+  s=0.10 side=+1  coef@1e-5=8.2e+04  disp 1e-4->1e-5: 163->1.63e+03  worst-family ratio 1.49e+05  log10 growth/decade +2.00
+  s=0.10 side=-1  coef@1e-5=8.2e+04  disp 1e-4->1e-5: 163->1.63e+03  worst-family ratio 1.48e+05  log10 growth/decade +2.00
+  s=0.25 side=+1  coef@1e-5=3.2e+04  disp 1e-4->1e-5: 319->3.18e+03  worst-family ratio 8.37e+06  log10 growth/decade +2.03
+  s=0.25 side=-1  coef@1e-5=3.2e+04  disp 1e-4->1e-5: 318->3.18e+03  worst-family ratio 7.02e+06  log10 growth/decade +1.96
+  s=0.90 side=+1  coef@1e-5=1.1e+04  disp 1e-4->1e-5: 235->2.36e+03  worst-family ratio 4.18e+07  log10 growth/decade +2.10
+  s=0.90 side=-1  coef@1e-5=1.1e+04  disp 1e-4->1e-5: 237->2.36e+03  worst-family ratio 2.58e+07  log10 growth/decade +1.92
+
+(1/2,1/2): b spread across directions 2.92, max |A| 7.13, max order-4 residual 3.2e-10, worst-family ratio range 1..7.47
+   phi=0.10 b=[ 0.1667 -0.0743  0.741   0.1667] a32=0.2249 a42=-1.2230 a43=2.2230
+   phi=1.67 b=[0.1667 0.6059 0.0608 0.1667] a32=2.7417 a42=0.8176 a43=0.1824
+   phi=3.24 b=[ 0.1667 -0.0743  0.741   0.1667] a32=0.2249 a42=-1.2231 a43=2.2230
+   phi=4.81 b=[0.1667 0.6059 0.0608 0.1667] a32=2.7417 a42=0.8176 a43=0.1824
+
+(1,1/2): b spread across directions 4.06, max |A| 4.56, max order-4 residual 8.4e-11, worst-family ratio range 13.7..13.7
+   phi=0.10 b=[0.1667 0.0334 0.6667 0.1332] a32=0.1250 a42=-0.6255 a43=2.5021
+   phi=1.67 b=[ 0.1667 -3.3222  0.6667  3.4889] a32=0.1250 a42=-0.0239 a43=0.0955
+   phi=3.24 b=[0.1667 0.0334 0.6667 0.1332] a32=0.1250 a42=-0.6255 a43=2.5021
+   phi=4.81 b=[ 0.1667 -3.3222  0.6667  3.4889] a32=0.1250 a42=-0.0239 a43=0.0955
+
+(1/2,0): b spread across directions 4.06, max |A| 20.4, max order-4 residual 1.6e-10, worst-family ratio range 1..1.03
+   phi=0.10 b=[-3.1555  0.6667  3.3222  0.1667] a32=0.0251 a42=1.5000 a43=19.9333
+   phi=1.67 b=[ 0.2001  0.6667 -0.0334  0.1667] a32=-2.4917 a42=1.5000 a43=-0.2007
+   phi=3.24 b=[-3.1556  0.6667  3.3222  0.1667] a32=0.0251 a42=1.5000 a43=19.9333
+   phi=4.81 b=[ 0.2001  0.6667 -0.0334  0.1667] a32=-2.4917 a42=1.5000 a43=-0.2007

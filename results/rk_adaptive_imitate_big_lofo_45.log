@@ -1,0 +1,2 @@
+lotka (846s) {'local hist s0': 1.351, 'bc hist s0': 1.485, 'local hist s1': 1.485, 'bc hist s1': 1.485, 'local hist+raw s0': 1.473, 'bc hist+raw s0': 1.043, 'local hist+raw s1': 1.481, 'bc hist+raw s1': 1.123, 'local hist s0 slope': 4.035, 'local hist+raw s0 slope': 3.991}
+pendulum (642s) {'local hist s0': 1.095, 'bc hist s0': 0.594, 'local hist s1': 1.157, 'bc hist s1': 0.594, 'local hist+raw s0': 1.414, 'bc hist+raw s0': 0.743, 'local hist+raw s1': 1.451, 'bc hist+raw s1': 0.712, 'local hist s0 slope': 4.121, 'local hist+raw s0 slope': 3.981}

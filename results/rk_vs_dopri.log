@@ -1,0 +1,32 @@
+logistic 
+   err 1e-04: RK4 -, Ralston -, free -, Dormand-Prince 36, DOP853 -
+   err 1e-06: RK4 74, Ralston 70, free 69, Dormand-Prince 69, DOP853 52
+   err 1e-08: RK4 226, Ralston 212, free 205, Dormand-Prince 143, DOP853 88
+triangular 
+   err 1e-04: RK4 -, Ralston -, free -, Dormand-Prince 37, DOP853 -
+   err 1e-06: RK4 71, Ralston 70, free 69, Dormand-Prince 70, DOP853 -
+   err 1e-08: RK4 216, Ralston 211, free 210, Dormand-Prince 151, DOP853 69
+forced 
+   err 1e-04: RK4 -, Ralston -, free -, Dormand-Prince 39, DOP853 -
+   err 1e-06: RK4 103, Ralston 88, free 96, Dormand-Prince 72, DOP853 66
+   err 1e-08: RK4 322, Ralston 266, free 270, Dormand-Prince 160, DOP853 94
+vanderpol 
+   err 1e-04: RK4 189, Ralston 175, free 175, Dormand-Prince 164, DOP853 139
+   err 1e-06: RK4 609, Ralston 586, free 573, Dormand-Prince 333, DOP853 226
+   err 1e-08: RK4 1934, Ralston 1876, free 1757, Dormand-Prince 639, DOP853 379
+lotka 
+   err 1e-04: RK4 71, Ralston 64, free 64, Dormand-Prince 71, DOP853 -
+   err 1e-06: RK4 222, Ralston 208, free 194, Dormand-Prince 137, DOP853 95
+   err 1e-08: RK4 702, Ralston 660, free 634, Dormand-Prince 276, DOP853 156
+pendulum 
+   err 1e-04: RK4 86, Ralston 74, free 76, Dormand-Prince 74, DOP853 66
+   err 1e-06: RK4 279, Ralston 240, free 248, Dormand-Prince 145, DOP853 106
+   err 1e-08: RK4 888, Ralston 768, free 750, Dormand-Prince 305, DOP853 173
+duffing 
+   err 1e-04: RK4 121, Ralston 129, free 123, Dormand-Prince 97, DOP853 78
+   err 1e-06: RK4 373, Ralston 398, free 341, Dormand-Prince 203, DOP853 137
+   err 1e-08: RK4 1169, Ralston 1246, free 928, Dormand-Prince 457, DOP853 235
+brusselator 
+   err 1e-04: RK4 92, Ralston 83, free 93, Dormand-Prince 90, DOP853 -
+   err 1e-06: RK4 278, Ralston 260, free 270, Dormand-Prince 173, DOP853 105
+   err 1e-08: RK4 869, Ralston 815, free 782, Dormand-Prince 352, DOP853 190

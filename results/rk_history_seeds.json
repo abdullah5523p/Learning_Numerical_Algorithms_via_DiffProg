@@ -1,0 +1,197 @@
+{
+ "301": {
+  "Ralston": 0.6969180028966145,
+  "best constant (box)": 0.6235442377886334,
+  "exact selector": 0.2331322988165094,
+  "free, isotropic": 0.6062284597995636,
+  "free, learned prior": 0.4936384841745641
+ },
+ "301 families": {
+  "logistic": {
+   "Ralston": 0.33535055647077083,
+   "best constant (box)": 0.2702299114622567,
+   "exact selector": 0.10788769197992702,
+   "free, isotropic": 0.2017897395604064,
+   "free, learned prior": 0.1789615083122477
+  },
+  "triangular": {
+   "Ralston": 0.9642858795690281,
+   "best constant (box)": 0.9611229160524877,
+   "exact selector": 0.9070874368893717,
+   "free, isotropic": 0.9645707206749994,
+   "free, learned prior": 0.943896601680181
+  },
+  "forced": {
+   "Ralston": 0.7540677992763503,
+   "best constant (box)": 0.7901424788101266,
+   "exact selector": 0.37122064055642834,
+   "free, isotropic": 0.8191268588011458,
+   "free, learned prior": 0.669604862504705
+  },
+  "vanderpol": {
+   "Ralston": 0.6713486956554551,
+   "best constant (box)": 0.5504606184029356,
+   "exact selector": 0.5037218185813608,
+   "free, isotropic": 0.7043781102143576,
+   "free, learned prior": 0.48970211363776234
+  },
+  "lotka": {
+   "Ralston": 1.0178457241157672,
+   "best constant (box)": 0.6973717250741833,
+   "exact selector": 0.16532222980272873,
+   "free, isotropic": 0.5590497148027136,
+   "free, learned prior": 0.4069999339973
+  },
+  "pendulum": {
+   "Ralston": 0.4504106581514965,
+   "best constant (box)": 0.3931509896742792,
+   "exact selector": 0.23543952549942646,
+   "free, isotropic": 0.3880942144479452,
+   "free, learned prior": 0.3542692934364266
+  },
+  "duffing": {
+   "Ralston": 1.8222709819884182,
+   "best constant (box)": 1.5616998506861794,
+   "exact selector": 0.03398028889203062,
+   "free, isotropic": 1.4570794300873884,
+   "free, learned prior": 0.9389999433375043
+  },
+  "brusselator": {
+   "Ralston": 0.40689889358014897,
+   "best constant (box)": 0.4724685115640478,
+   "exact selector": 0.360527121388888,
+   "free, isotropic": 0.5138419626911478,
+   "free, learned prior": 0.4701582197112146
+  }
+ },
+ "302": {
+  "Ralston": 0.7009688028786387,
+  "best constant (box)": 0.6377876888778143,
+  "exact selector": 0.243794691816464,
+  "free, isotropic": 0.5758870858463787,
+  "free, learned prior": 0.4752949889412193
+ },
+ "302 families": {
+  "logistic": {
+   "Ralston": 0.3063282784866222,
+   "best constant (box)": 0.24209471198339036,
+   "exact selector": 0.06622578048118014,
+   "free, isotropic": 0.13510292244243224,
+   "free, learned prior": 0.11175188724324961
+  },
+  "triangular": {
+   "Ralston": 0.9955088846740934,
+   "best constant (box)": 0.9789049039092913,
+   "exact selector": 0.8081756972032464,
+   "free, isotropic": 0.9238049202615101,
+   "free, learned prior": 0.8806790165916425
+  },
+  "forced": {
+   "Ralston": 0.8358507830228629,
+   "best constant (box)": 0.8623164642342642,
+   "exact selector": 0.5441281676694074,
+   "free, isotropic": 0.8830940513666938,
+   "free, learned prior": 0.7893251518954248
+  },
+  "vanderpol": {
+   "Ralston": 0.52324049201719,
+   "best constant (box)": 0.4550573931877419,
+   "exact selector": 0.611300140358366,
+   "free, isotropic": 0.6051004451615815,
+   "free, learned prior": 0.4727193495140945
+  },
+  "lotka": {
+   "Ralston": 1.4829480855624995,
+   "best constant (box)": 1.0972218247580863,
+   "exact selector": 0.3319730108473329,
+   "free, isotropic": 1.0436371038795271,
+   "free, learned prior": 0.6307989916872381
+  },
+  "pendulum": {
+   "Ralston": 0.4448225504502176,
+   "best constant (box)": 0.3616606907281855,
+   "exact selector": 0.17186982120386876,
+   "free, isotropic": 0.32393358272278266,
+   "free, learned prior": 0.28540427737535556
+  },
+  "duffing": {
+   "Ralston": 2.1128874885945614,
+   "best constant (box)": 1.9229144389173949,
+   "exact selector": 0.03816972706579256,
+   "free, isotropic": 1.4891619309815554,
+   "free, learned prior": 1.105033252070885
+  },
+  "brusselator": {
+   "Ralston": 0.3135725760690147,
+   "best constant (box)": 0.3858288417067537,
+   "exact selector": 0.3218725425231541,
+   "free, isotropic": 0.3603063038355828,
+   "free, learned prior": 0.35648990264593683
+  }
+ },
+ "303": {
+  "Ralston": 0.684966785818525,
+  "best constant (box)": 0.6824903205896569,
+  "exact selector": 0.2241312138249377,
+  "free, isotropic": 0.5765720781791542,
+  "free, learned prior": 0.46750868532408235
+ },
+ "303 families": {
+  "logistic": {
+   "Ralston": 0.22766116629875224,
+   "best constant (box)": 0.28129107813990056,
+   "exact selector": 0.05486224933570723,
+   "free, isotropic": 0.11545581220822312,
+   "free, learned prior": 0.09999493600898843
+  },
+  "triangular": {
+   "Ralston": 0.9242341278574759,
+   "best constant (box)": 0.9237021135864858,
+   "exact selector": 0.8454282765555902,
+   "free, isotropic": 0.9120411424290431,
+   "free, learned prior": 0.8943112361765839
+  },
+  "forced": {
+   "Ralston": 0.7917482555398295,
+   "best constant (box)": 0.8485132423308339,
+   "exact selector": 0.48773806714419976,
+   "free, isotropic": 0.801716328916952,
+   "free, learned prior": 0.7256602814360895
+  },
+  "vanderpol": {
+   "Ralston": 0.49223533098506683,
+   "best constant (box)": 0.44067074098660197,
+   "exact selector": 0.291314121857641,
+   "free, isotropic": 0.5894863864589897,
+   "free, learned prior": 0.341758303771809
+  },
+  "lotka": {
+   "Ralston": 1.3799377943627351,
+   "best constant (box)": 0.9702483453716415,
+   "exact selector": 0.21537987828073332,
+   "free, isotropic": 0.7308949048975447,
+   "free, learned prior": 0.5216723250798596
+  },
+  "pendulum": {
+   "Ralston": 0.6934689509784601,
+   "best constant (box)": 0.7078040508226683,
+   "exact selector": 0.5125690605754534,
+   "free, isotropic": 0.7145452685149101,
+   "free, learned prior": 0.6947033249333981
+  },
+  "duffing": {
+   "Ralston": 2.0052918630241487,
+   "best constant (box)": 1.7476142364048957,
+   "exact selector": 0.04296259813207467,
+   "free, isotropic": 1.3879588051478762,
+   "free, learned prior": 0.9475015387934858
+  },
+  "brusselator": {
+   "Ralston": 0.3079364696840392,
+   "best constant (box)": 0.403710185991808,
+   "exact selector": 0.2037380395352641,
+   "free, isotropic": 0.338565620997848,
+   "free, learned prior": 0.29965480544526657
+  }
+ }
+}

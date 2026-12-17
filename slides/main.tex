@@ -1,0 +1,396 @@
+% On Discovering and Improving Numerical Algorithms via Differentiable Programming
+% Beamer + Metropolis theme, 16:9. Compile with XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX) or LuaLaTeX.
+% Speaker notes: change "hide notes" below to "show notes on second screen=right" to get a notes PDF.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme[progressbar=frametitle, numbering=fraction, sectionpage=progressbar]{metropolis}
+\setbeameroption{hide notes}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[savepos,abspage]{zref}
+
+% ---- hooks for build_pptx.py: record where animated images and speaker notes land (harmless in the PDF)
+\makeatletter
+\zref@addprop{savepos}{abspage}
+\newsavebox{\gifbox}
+\newcommand{\gifsize}[3]{}
+\newcommand{\gifimage}[3]{% #1 = name of demo/<name>.gif, #2 = width, #3 = still image file
+  \sbox{\gifbox}{\includegraphics[width=#2]{#3}}%
+  \protected@write\@auxout{}{\string\gifsize{#1}{\the\wd\gifbox}{\the\ht\gifbox}}%
+  \leavevmode\zsavepos{gif-#1}\usebox{\gifbox}}
+\newcounter{spnote}
+\newcommand{\spnote}[1]{\stepcounter{spnote}\zsavepos{note-\arabic{spnote}}\note{#1}}
+\makeatother
+
+% ---------------------------------------------------------------- colours (navy + blue accent)
+\definecolor{navy}{HTML}{14213D}
+\definecolor{accent}{HTML}{1F64B8}
+\definecolor{softbg}{HTML}{EEF1F6}
+\definecolor{muted}{HTML}{4A5568}
+\setbeamercolor{normal text}{fg=navy, bg=white}
+\setbeamercolor{frametitle}{fg=white, bg=navy}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamercolor{progress bar}{fg=accent, bg=softbg}
+\setbeamercolor{title separator}{fg=accent}
+\setbeamercolor{block title}{fg=navy, bg=softbg}
+\setbeamercolor{block body}{bg=softbg!50}
+\setbeamercolor{block title alerted}{fg=white, bg=accent}
+\setbeamercolor{block body alerted}{bg=accent!8}
+\setbeamercolor{background canvas}{bg=white}
+\metroset{block=fill}
+
+\newcommand{\hl}[1]{\textcolor{accent}{\textbf{#1}}}
+\newcommand{\bignum}[1]{{\fontsize{22}{24}\selectfont\textcolor{accent}{\textbf{#1}}}}
+\newcommand{\src}[1]{{\scriptsize\textcolor{muted}{#1}}}
+
+\title{On Discovering and Improving Numerical Algorithms\\via Differentiable Programming}
+\subtitle{Quadrature and Runge--Kutta methods: learning them is an identifiability problem}
+\author{Abdullah Ahmed}
+\institute{CMSC838B: Differentiable Programming for Agentic AI and Physical Intelligence}
+\date{17 December 2026}
+
+\begin{document}
+
+% ================================================================ title
+\begin{frame}[plain]
+\titlepage
+\spnote{About 15 s. Can gradient descent rediscover classical numerical methods from data, and can it beat them? Both answers are "yes, under conditions we can state precisely".}
+\end{frame}
+
+% ================================================================ motivation
+\begin{frame}{Motivation: a numerical algorithm is a handful of coefficients}
+\begin{columns}[T,onlytextwidth]
+\column{0.32\textwidth}
+\begin{block}{Quadrature}
+\[\int_{-1}^{1} f \approx \sum_i w_i f(x_i)\]
+Gauss--Legendre is the unique best rule.
+\end{block}
+\column{0.32\textwidth}
+\begin{block}{Runge--Kutta}
+\[y_{n+1} = y_n + h\sum_i b_i k_i\]
+The tableau $(a_{ij}, b_i, c_i)$ sets the order.
+\end{block}
+\column{0.32\textwidth}
+\begin{alertblock}{Differentiable programming}
+Write the algorithm in an autodiff framework and \textbf{train its coefficients} on data.
+\end{alertblock}
+\end{columns}
+\vspace{1.2em}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\hl{Q1 · Discover.} Does fitting data rediscover the classical methods?
+\column{0.48\textwidth}
+\hl{Q2 · Improve.} Can learning beat them, also on problems it never saw?
+\end{columns}
+\spnote{About 60 s. Numerical methods are defined by a few numbers. Differentiable programming makes them trainable. Two questions give the two parts of the talk.}
+\end{frame}
+
+% ================================================================ background
+\begin{frame}{Background: order conditions are indexed by rooted trees}
+One explicit RK step has the B-series defect \src{(Butcher; Hairer--N{\o}rsett--Wanner)}
+\[
+  y_1 - y(t+h) \;=\; \sum_{\tau} \frac{h^{|\tau|}}{\sigma(\tau)}\,
+  \underbrace{\Bigl(\Phi_\tau(A,b) - \tfrac{1}{\gamma(\tau)}\Bigr)}_{\text{residual } r_\tau \text{ (tableau only)}}\;
+  \underbrace{F_\tau(y)}_{\text{elementary differential}}
+\]
+\begin{itemize}
+  \item Order $p$ $\iff$ $r_\tau = 0$ for every tree with $|\tau|\le p$: \;1, 2, 4, 8 conditions for orders 1--4; 17 up to order 5.
+  \item \textbf{Kutta (1901):} all 4-stage, order-4 methods form a \hl{two-parameter family} $(c_2, c_3)$.\\
+  RK4 $=(\tfrac12,\tfrac12)$; \;Ralston (1962) $\approx(0.40, 0.46)$.
+\end{itemize}
+\vspace{0.3em}
+\centering\textit{Learning a method} = fitting a tableau; \textit{recovering order 4} = zeroing 8 residuals.
+\spnote{About 60 s. Keep the math light: error = sum over trees of (tableau residual) x (derivative pattern of f).}
+\end{frame}
+
+% ================================================================ state of the art
+\begin{frame}{State of the art and the challenge}
+\begin{columns}[T,onlytextwidth]
+\column{0.52\textwidth}
+\textbf{Learned integrators}
+\begin{itemize}
+  \item Guo et al.\ (2022): tableaux learned per problem family; family-specific order
+  \item Gusak et al.\ (2021): meta-solvers for neural ODEs
+  \item Ouala et al.\ (2021): RK schemes learned with system identification
+\end{itemize}
+All train by \hl{differentiating through rollouts}.
+\column{0.44\textwidth}
+\begin{alertblock}{Open problems}
+\begin{enumerate}
+  \item A low training loss does not mean the method was found.
+  \item Gains on training problems may not transfer.
+  \item What is a fair baseline? RK4 alone is a weak one.
+\end{enumerate}
+\end{alertblock}
+\end{columns}
+\spnote{About 60 s.}
+\end{frame}
+
+% ================================================================ techniques
+\begin{frame}{Differentiable programming techniques used}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{enumerate}
+  \item \textbf{Backprop through solvers}: unrolled quadrature rules and RK rollouts; gradients reach the coefficients.
+  \item \textbf{Forward-mode Jacobians}: \texttt{jacfwd} for trust-region least squares on ill-conditioned problems.
+  \item \textbf{Nested JVPs}: exact elementary differentials $F_\tau$ of any order.
+\end{enumerate}
+\column{0.48\textwidth}
+\begin{enumerate}\setcounter{enumi}{3}
+  \item \textbf{Safe reparametrization}: a sigmoid into a pole-free box of Kutta's chart, so every output is an exact order-4 method.
+  \item \textbf{Per-order projected loss}: a linear-algebra layer that separates the error by order before the loss sees it.
+\end{enumerate}
+\end{columns}
+\vspace{1em}
+\src{All in PyTorch (\texttt{torch.func}); SciPy \texttt{least\_squares} and \texttt{solve\_ivp} for solvers and baselines.}
+\spnote{About 90 s. This is the slide that ties the project to the course.}
+\end{frame}
+
+% ================================================================ PART I
+\section{Part I: Discovering}
+
+\begin{frame}{Warm-up: quadrature recovery follows the rank of the data}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+Training data ($m$ nodes) & Recovered ($m{=}3$) & Recovered ($m{=}4$) & Rank / params ($m{=}4$) \\
+\midrule
+$N=m$ polynomials & 0/5 & 0/5 & 4/7 \\
+$N=2m$ & \hl{5/5} & \hl{5/5} & \hl{7/7} \\
+$N=4m$, no constraints at all & \hl{5/5} & \hl{5/5} & \hl{8/8} \\
+Max degree $2m-2$ & 0/5 & 0/5 & 6/7 \\
+Even polynomials only & 0/5 & 0/5 & 3/7 \\
+\bottomrule
+\end{tabular}
+\vspace{1.2em}
+\begin{alertblock}{Takeaway}
+Rank-deficient data reach training error $\sim10^{-30}$ with \textbf{wrong} nodes (errors $0.01$--$0.5$).\\
+A small loss is not evidence of recovery.
+\end{alertblock}
+\spnote{About 60 s. Also: exact expected loss recovers 20/20 in the Legendre basis, 15/20 with monomials (conditioning).}
+\end{frame}
+
+\begin{frame}{Runge--Kutta, the obvious way: fitting trajectories loses order}
+\centering
+\begin{tabular}{lcc}
+\toprule
+4-stage tableau, trained on 4-step rollouts & Held-out RMSE & Convergence slope \\
+\midrule
+Free coefficients & \hl{$5.4\times10^{-6}$} & $-0.04$ \\
+Consistency $\sum b_i = 1$ imposed & $5.6\times10^{-6}$ & $0.97$ \\
+Soft order penalty & $6.0\times10^{-6}$ & $-0.03$ \\
+Hard order 4 (inside Kutta's family) & $1.24\times10^{-5}$ & \hl{4.01} \\
+Classical RK4 & $1.25\times10^{-5}$ & \hl{4.01} \\
+\bottomrule
+\end{tabular}
+\vspace{1em}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\textbf{Not even consistent.} 57\% lower error at the training $h$, but $\sum b_i\neq1$: the error stops falling as $h\to0$.
+\column{0.48\textwidth}
+\textbf{The linear trap.} 98\% of the loss comes from a linear family, on which every order-4 method takes the same step.
+\end{columns}
+\spnote{About 60 s. The loss rewards accuracy at the training step sizes, not order; and the data cannot see half the conditions.}
+\end{frame}
+
+\begin{frame}{Theory: learning a method is an identifiability problem}
+\begin{columns}[c,onlytextwidth]
+\column{0.5\textwidth}\small
+Stack one-step errors over data:
+\[ e \;=\; \sum_{k} M_k\, r_k, \qquad r_k = (r_\tau)_{|\tau|=k} \]
+\begin{enumerate}
+  \item \textbf{Rank criterion.} Order $p$ is identifiable iff every $M_k$, $k\le p$, has full column rank.
+  \item \textbf{Bias formula.} Otherwise the data minimizer is $r_{\le p} \approx -M_{\le p}^{+} M_{>p}\, r_{>p}$.
+  \item \textbf{Order barrier.} Isolating high orders amplifies noise: a precision floor.
+\end{enumerate}
+\column{0.48\textwidth}
+\includegraphics[width=\linewidth]{figures/rank_vs_slope.png}\\
+\src{Engineered RK data: convergence slope follows the rank (5 seeds per setting).}
+\end{columns}
+\spnote{About 90 s. The key idea of the project.}
+\end{frame}
+
+\begin{frame}{Data design: separate the error by order}
+Same states, signed steps $h_1,\dots,h_m$, Vandermonde $V_{jk}=h_j^k$:\quad
+$E_k = \sum_j (V^{+})_{kj}\,\delta_{h_j}$, \quad $\mathcal{L}=\sum_{k\le p}\|E_k\|^2/s_k^2$
+\vspace{0.6em}
+\begin{columns}[c,onlytextwidth]
+\column{0.24\textwidth}
+\bignum{10/10}\\ \small order 4, 4 stages\\ \src{conventional loss: 0/10}\\[1em]
+\bignum{10/10}\\ \small order 5, 6 stages\\ \src{conventional loss: 0/10}
+\column{0.74\textwidth}
+\gifimage{discover}{\linewidth}{figures/discover.png}\\
+\src{Same data, solver and random start. Animation: \texttt{demo/discover.gif}.}
+\end{columns}
+\spnote{About 75 s. Conventional loss weights order 1 about a million times more than order 4 at h about 0.01. Projected loss gives every order its own scale. A data-only analogue of Guo et al.'s derivative-based regularizer.}
+\end{frame}
+
+% ================================================================ PART II
+\section{Part II: Improving}
+
+\begin{frame}{Learning inside the order-4 family}
+Choose $(c_2,c_3)$ \hl{at every step}: each step is an exact order-4 method, so global order 4 is kept if the coefficients stay bounded.
+\vspace{0.4em}
+\begin{center}
+\includegraphics[width=0.64\linewidth]{figures/kutta_chart.png}
+\end{center}
+\src{Right: Kutta's chart has walls (coefficients blow up), removable lines (only the coordinates fail) and special points. We learn inside a pole-free box with $|a_{ij}|\le24$.}
+\spnote{About 45 s.}
+\end{frame}
+
+\begin{frame}{Version 1: a neural network chooses the tableau}
+\begin{columns}[c,onlytextwidth]
+\column{0.3\textwidth}\small
+\bignum{0.49}\\ MSE vs RK4 on training families\\[0.5em]
+\bignum{0.67--1.14}\\ on held-out families; the best only matched Ralston (0.75)\\[0.5em]
+\bignum{0.25}\\ exact selector (true derivatives): the headroom is real
+\column{0.68\textwidth}
+\includegraphics[width=\linewidth]{figures/networks.png}
+\end{columns}
+\spnote{About 60 s. Features tried: state, scale-free, history, 4x data, imitation of an oracle, exact derivatives. None transferred.}
+\end{frame}
+
+\begin{frame}{Version 2: the free selector}
+Leading local error of the Kutta tableau $c=(c_2,c_3)$:
+\[ \mathrm{LTE}(c) \;=\; h^5 \sum_{|\tau|=5} e_\tau(c)\,\frac{F_\tau(y_n)}{\sigma(\tau)}, \qquad e_\tau(c) = \Phi_\tau(c) - \tfrac{1}{\gamma(\tau)} \]
+\begin{columns}[T,onlytextwidth]
+\column{0.55\textwidth}
+\begin{enumerate}
+  \item Reuse $f$ at the 16 stage points of the last 4 steps.
+  \item Each is a known B-series: cancel orders 1--4 exactly.
+  \item Bayesian regression for $F_\tau$, $|\tau|=5$, with a \hl{learned $29\times29$ prior}.
+  \item Pick $c$ minimizing $\mathbb{E}\,|\mathrm{LTE}(c)|^2$.
+\end{enumerate}
+\column{0.42\textwidth}
+\begin{alertblock}{Zero extra $f$-evaluations}
+Every step stays exactly order 4.
+\end{alertblock}
+\begin{block}{Identifiability, again}
+Constant-tableau history reveals \textbf{4/9} order-5 terms; varied tableaux \textbf{9/9}, but badly conditioned.
+\end{block}
+\end{columns}
+\spnote{About 90 s. The only learned object is a 29x29 covariance of normalized order-5 and order-6 elementary differentials.}
+\end{frame}
+
+\begin{frame}{Result: structure transfers where networks did not}
+\begin{columns}[c,onlytextwidth]
+\column{0.66\textwidth}
+\includegraphics[width=\linewidth]{figures/heldout.png}
+\column{0.32\textwidth}\small
+\bignum{0.46}\\ of RK4's error on unseen families\\[0.4em]
+\begin{itemize}
+  \item Prior fit with the test family included: same 0.46.
+  \item Three more test seeds: 0.47--0.49.
+  \item Order 4 kept (slopes 3.97--4.63).
+\end{itemize}
+\end{columns}
+\vspace{0.3em}
+\src{Leave one family out, 8 folds, 32-step rollouts.}
+\spnote{About 60 s. Networks were retrained for this protocol, so their numbers differ from the previous slide.}
+\end{frame}
+
+\begin{frame}{Demo: an unseen family (van der Pol)}
+\centering
+\gifimage{improve}{\linewidth}{figures/improve.png}\\[0.3em]
+\src{Prior learned without van der Pol. Over 24 trajectories: RMS error $0.76\times$ RK4 (Ralston $0.85\times$). Shown: the median trajectory, chosen automatically. Animation: \texttt{demo/improve.gif}.}
+\spnote{About 60 s. Long-horizon gains are smaller than the 32-step benchmark.}
+\end{frame}
+
+\begin{frame}{Honest positioning: a better fixed-step RK4}
+\begin{columns}[c,onlytextwidth]
+\column{0.6\textwidth}
+\includegraphics[width=\linewidth]{figures/positioning.png}
+\column{0.38\textwidth}\small
+\begin{itemize}
+  \item \textbf{Step-size control} from the free error estimate: on par with Fehlberg 4(5), at 4 evaluations per step.
+  \item \textbf{Dormand--Prince} still wins: it is order 5.
+  \item \textbf{Dimension:} large gain on a 4-D 3-body problem; none on Lorenz-96 or Burgers.
+\end{itemize}
+\vspace{0.3em}
+Niche: fixed-step, low-dimensional integration (batched ensembles, real-time models, control).
+\end{columns}
+\spnote{About 60 s.}
+\end{frame}
+
+% ================================================================ conclusion
+\section{Conclusion}
+
+\begin{frame}{What was borrowed and what was built}
+\footnotesize
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{block}{Borrowed}
+\begin{itemize}
+  \item B-series and order-condition theory
+  \item Kutta's family; Ralston, Fehlberg, Merson, Dormand--Prince
+  \item PyTorch autodiff; SciPy solvers; standard test ODEs
+  \item Idea of an order regularizer (Guo et al.)
+\end{itemize}
+\end{block}
+\column{0.48\textwidth}
+\begin{alertblock}{Built in this project}
+\begin{itemize}
+  \item Rank-criterion experiments, bias formula
+  \item Per-order projected loss, data designs
+  \item Wall / removable analysis of Kutta's chart
+  \item Adaptive-tableau pipeline, transfer protocol
+  \item History analysis, free Bayesian selector; all baselines and demos
+\end{itemize}
+\end{alertblock}
+\end{columns}
+\spnote{About 60 s. Replace the bracketed line with an accurate account.}
+\end{frame}
+
+\begin{frame}{Summary and future work}
+\begin{alertblock}{In two sentences}
+\textbf{Discovering} works when the data make the method identifiable.\\
+\textbf{Improving} works when learning is confined to what theory leaves open.
+\end{alertblock}
+\begin{enumerate}
+  \item \textbf{Identifiability:} recovery tracks the rank of the data; a bias formula predicts failures.
+  \item \textbf{Data design:} the per-order projected loss recovers order 4 and 5 in 10/10 runs.
+  \item \textbf{Transfer:} a free selector with a small learned prior reaches $0.46\times$ RK4 on unseen families.
+\end{enumerate}
+\vspace{0.4em}
+\textbf{Future work:} noisy data $\cdot$ implicit / stiff methods $\cdot$ per-block tableaux for high dimensions $\cdot$ a precomputed selector for embedded use.
+\spnote{About 45 s.}
+\end{frame}
+
+\begin{frame}{Code and references}
+\vspace*{0.6em}
+\small
+\textbf{Code, paper and demos (GitHub):} \texttt{[GitHub link]}
+\par\vspace{0.1em}{\color{navy}\rule{\linewidth}{0.4pt}}\par
+\scriptsize
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\textbf{\color{navy}Theory and classical methods}
+\begin{itemize}\setlength{\itemsep}{0.1em}
+  \item J.\,C. Butcher, \emph{Numerical Methods for Ordinary Differential Equations}, Wiley, 2016.
+  \item E. Hairer, S.\,P. N{\o}rsett, G. Wanner, \emph{Solving Ordinary Differential Equations I}, Springer, 1993.
+  \item W. Kutta, \emph{Z. Math. Phys.} 46, 1901.
+  \item A. Ralston, \emph{Math. Comp.} 16, 1962.
+  \item E. Fehlberg, NASA TR R-315, 1969.
+  \item J.\,R. Dormand, P.\,J. Prince, \emph{J. Comput. Appl. Math.} 6, 1980.
+\end{itemize}
+\column{0.48\textwidth}
+\textbf{\color{navy}Learned integrators}
+\begin{itemize}\setlength{\itemsep}{0.1em}
+  \item Y. Guo et al., Personalized algorithm generation: a case study in learning ODE integrators, \emph{SIAM J. Sci. Comput.}, 2022.
+  \item J. Gusak et al., Meta-solver for neural ordinary differential equations, arXiv:2103.08561, 2021.
+  \item S. Ouala et al., Learning Runge--Kutta integration schemes for ODE simulation and identification, arXiv:2105.04999, 2021.
+\end{itemize}
+\vspace{0.3em}
+{\color{muted} Full bibliography in the paper.}
+\end{columns}
+\end{frame}
+
+\begin{frame}[standout]
+Thank you\\[0.5em]
+{\normalsize Questions?}
+\end{frame}
+
+\end{document}

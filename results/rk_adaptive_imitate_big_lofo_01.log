@@ -1,0 +1,2 @@
+logistic (867s) {'local hist s0': 0.349, 'bc hist s0': 0.291, 'local hist s1': 0.332, 'bc hist s1': 0.291, 'local hist+raw s0': 0.197, 'bc hist+raw s0': 0.233, 'local hist+raw s1': 0.231, 'bc hist+raw s1': 0.174, 'local hist s0 slope': 3.99, 'local hist+raw s0 slope': 3.958}
+triangular (641s) {'local hist s0': 0.968, 'bc hist s0': 0.98, 'local hist s1': 0.97, 'bc hist s1': 0.98, 'local hist+raw s0': 0.965, 'bc hist+raw s0': 0.97, 'local hist+raw s1': 0.968, 'bc hist+raw s1': 0.971, 'local hist s0 slope': 4.016, 'local hist+raw s0 slope': 4.016}

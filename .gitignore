@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.mplconfig/
+# OS
+.DS_Store
+# notebook figure outputs
+/figures/
+# LaTeX build files (results/*.log are experiment logs and are kept)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+slides/*.aux
+slides/*.log
+slides/*.out
+slides/*.toc
+slides/*.nav
+slides/*.snm
+slides/*.vrb
+# generated
+slides/slides.pptx

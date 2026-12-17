@@ -1,0 +1,2 @@
+forced (862s) {'local hist s0': 1.209, 'bc hist s0': 1.059, 'local hist s1': 1.22, 'bc hist s1': 1.059, 'local hist+raw s0': 1.344, 'bc hist+raw s0': 1.416, 'local hist+raw s1': 1.288, 'bc hist+raw s1': 1.423, 'local hist s0 slope': 4.018, 'local hist+raw s0 slope': 4.041}
+vanderpol (641s) {'local hist s0': 0.882, 'bc hist s0': 0.843, 'local hist s1': 0.816, 'bc hist s1': 0.843, 'local hist+raw s0': 1.209, 'bc hist+raw s0': 1.075, 'local hist+raw s1': 0.997, 'bc hist+raw s1': 0.968, 'local hist s0 slope': 4.756, 'local hist+raw s0 slope': 3.857}

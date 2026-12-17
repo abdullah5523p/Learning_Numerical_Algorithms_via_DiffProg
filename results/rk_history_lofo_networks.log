@@ -1,0 +1,14 @@
+logistic (54s)  constant (fit on 7 families): 0.378  network, scale-free features s0: 0.610  network, history features s0: 0.366  network, scale-free features s1: 0.633  network, history features s1: 0.427
+triangular (56s)  constant (fit on 7 families): 0.973  network, scale-free features s0: 0.966  network, history features s0: 0.918  network, scale-free features s1: 0.966  network, history features s1: 0.919
+forced (56s)  constant (fit on 7 families): 0.616  network, scale-free features s0: 1.115  network, history features s0: 0.911  network, scale-free features s1: 1.075  network, history features s1: 0.880
+vanderpol (56s)  constant (fit on 7 families): 0.600  network, scale-free features s0: 1.185  network, history features s0: 0.426  network, scale-free features s1: 1.287  network, history features s1: 0.408
+lotka (55s)  constant (fit on 7 families): 0.939  network, scale-free features s0: 0.899  network, history features s0: 0.925  network, scale-free features s1: 0.855  network, history features s1: 0.869
+pendulum (56s)  constant (fit on 7 families): 0.536  network, scale-free features s0: 0.624  network, history features s0: 0.536  network, scale-free features s1: 0.623  network, history features s1: 0.886
+duffing (56s)  constant (fit on 7 families): 1.704  network, scale-free features s0: 1.551  network, history features s0: 1.374  network, scale-free features s1: 1.555  network, history features s1: 1.383
+brusselator (56s)  constant (fit on 7 families): 0.458  network, scale-free features s0: 0.489  network, history features s0: 1.065  network, scale-free features s1: 0.395  network, history features s1: 0.742
+geometric mean over held-out families:
+  constant (fit on 7 families)             0.693
+  network, scale-free features s0          0.871
+  network, history features s0             0.745
+  network, scale-free features s1          0.852
+  network, history features s1             0.760

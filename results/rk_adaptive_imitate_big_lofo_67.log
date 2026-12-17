@@ -1,0 +1,2 @@
+duffing (837s) {'local hist s0': 1.912, 'bc hist s0': 2.123, 'local hist s1': 1.929, 'bc hist s1': 2.123, 'local hist+raw s0': 1.981, 'bc hist+raw s0': 1.833, 'local hist+raw s1': 1.965, 'bc hist+raw s1': 1.773, 'local hist s0 slope': 4.007, 'local hist+raw s0 slope': 4.02}
+brusselator (624s) {'local hist s0': 0.244, 'bc hist s0': 0.516, 'local hist s1': 0.32, 'bc hist s1': 0.536, 'local hist+raw s0': 0.228, 'bc hist+raw s0': 0.967, 'local hist+raw s1': 0.244, 'bc hist+raw s1': 0.875, 'local hist s0 slope': 4.01, 'local hist+raw s0 slope': 3.686}

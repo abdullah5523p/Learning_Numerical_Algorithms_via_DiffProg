@@ -1,0 +1,3 @@
+301 {'Ralston': 0.697, 'best constant (box)': 0.624, 'exact selector': 0.233, 'free, isotropic': 0.606, 'free, learned prior': 0.494}
+302 {'Ralston': 0.701, 'best constant (box)': 0.638, 'exact selector': 0.244, 'free, isotropic': 0.576, 'free, learned prior': 0.475}
+303 {'Ralston': 0.685, 'best constant (box)': 0.682, 'exact selector': 0.224, 'free, isotropic': 0.577, 'free, learned prior': 0.468}

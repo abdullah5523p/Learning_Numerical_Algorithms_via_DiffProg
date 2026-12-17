@@ -1,0 +1,41 @@
+{
+  "python": "3.12.7",
+  "torch": "2.8.0",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "device": "cpu",
+  "dtype": "float64",
+  "unittest_tests_passed": 10,
+  "notebooks": {
+    "04_rk_hypotheses.ipynb": {
+      "executed_cells": 4,
+      "errors": 0
+    },
+    "03_quadrature_hypotheses.ipynb": {
+      "executed_cells": 7,
+      "errors": 0
+    },
+    "01_gauss_legendre.ipynb": {
+      "executed_cells": 8,
+      "errors": 0
+    },
+    "02_runge_kutta.ipynb": {
+      "executed_cells": 8,
+      "errors": 0
+    }
+  },
+  "fit_count": 235,
+  "figure_pairs": 17,
+  "files_sha256": {
+    "quadrature_extensions.py": "de5f4c17789e45ad277109d0bbb8d2766d28fe1a6146297ccd0fb6483c554210",
+    "quadrature.py": "0a3c20180b9fa8b30bba3b2dc7a31aa1aacb570982620fa95a24bf3a124230a8",
+    "rk_extra_plots.py": "10e07a8851df197f0e75ace27ee67b742438684d3a5f87f7a3515bae03499d00",
+    "rk_extensions.py": "90c69098575de4ab525cb2a6f7fcc7ec9836cb1c0aa919b4b191c9228b71e424",
+    "rk.py": "445d11b2bae2eb9f7a4de3d3908ffb338009a17133795512d611d0fe16b57b28",
+    "rk_plots.py": "87d7f6faab5884437857abc552031468a1102ec277da79ec98902076df47fde7",
+    "rk_ablation.py": "b3f982337e45882e32dea24265f464ac7190339634db5bc2bbd6a10fa643e20b",
+    "tests/test_extensions.py": "aa55706e1d5cca7987424d8350b8d8807d7bb78f49a570d793f8923316b0736a",
+    "tests/test_rk.py": "4a7605bd1ed976882dbe0284b8fdb5409deecb5bc98ad7773bd7948436a0ac14",
+    "tests/test_quadrature.py": "6412493ebb15beedb97c6bb25478cb59005346a2a22f68de649794ef5d0bb4ab"
+  }
+}

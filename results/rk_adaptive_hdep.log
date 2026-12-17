@@ -1,0 +1,34 @@
+h 0.005: balanced opt chart (c2 0.438, c3 0.562) ratio 0.809 | box (0.420, 0.582) 0.815
+        per-family chart opt: logi (0.36,-0.24) 0.05  tria (-0.86,1.49) 0.94  forc (0.66,1.16) 0.78  vand (-0.61,1.21) 0.21  lotk (0.24,0.71) 0.30  pend (0.01,0.61) 0.38  duff (0.29,0.76) 0.03  brus (0.44,0.59) 0.06
+h  0.01: balanced opt chart (c2 0.413, c3 0.587) ratio 0.799 | box (0.420, 0.573) 0.793
+        per-family chart opt: logi (0.36,-0.24) 0.05  tria (-0.89,1.49) 0.94  forc (0.66,1.16) 0.78  vand (-0.64,1.21) 0.21  lotk (0.24,0.71) 0.30  pend (0.01,0.61) 0.38  duff (0.29,0.76) 0.03  brus (0.44,0.56) 0.04
+h  0.02: balanced opt chart (c2 0.387, c3 0.587) ratio 0.770 | box (0.373, 0.599) 0.769
+        per-family chart opt: logi (0.36,-0.24) 0.05  tria (-0.91,1.49) 0.93  forc (0.66,1.14) 0.79  vand (-0.61,1.16) 0.19  lotk (0.24,0.71) 0.31  pend (0.01,0.59) 0.38  duff (0.29,0.76) 0.03  brus (0.44,0.49) 0.02
+h  0.05: balanced opt chart (c2 0.288, c3 0.587) ratio 0.806 | box (0.291, 0.599) 0.805
+        per-family chart opt: logi (0.36,-0.19) 0.06  tria (-0.99,1.49) 0.92  forc (0.66,1.09) 0.80  vand (-0.06,0.74) 0.20  lotk (0.24,0.71) 0.34  pend (0.04,0.59) 0.37  duff (0.39,0.71) 0.06  brus (0.49,0.46) 0.03
+h   0.1: balanced opt chart (c2 0.288, c3 0.562) ratio 0.866 | box (0.291, 0.548) 0.866
+        per-family chart opt: logi (0.49,0.11) 0.05  tria (-0.99,1.44) 0.90  forc (0.64,1.06) 0.82  vand (-0.19,0.69) 0.29  lotk (0.31,0.66) 0.42  pend (0.06,0.59) 0.39  duff (0.39,0.71) 0.06  brus (0.46,-0.21) 0.12
+h   0.2: balanced opt chart (c2 0.312, c3 0.488) ratio 0.833 | box (0.326, 0.479) 0.832
+        per-family chart opt: logi (0.49,0.41) 0.05  tria (-0.84,1.24) 0.88  forc (0.59,1.06) 0.88  vand (0.26,0.46) 0.32  lotk (0.36,0.64) 0.29  pend (0.14,0.59) 0.60  duff (0.41,0.69) 0.08  brus (0.31,0.36) 0.34
+h   0.3: balanced opt chart (c2 0.387, c3 0.488) ratio 0.839 | box (0.397, 0.496) 0.839
+        per-family chart opt: logi (0.49,0.39) 0.06  tria (-0.24,0.66) 0.90  forc (0.56,0.84) 0.96  vand (0.46,0.44) 0.36  lotk (0.36,0.61) 0.35  pend (0.44,0.41) 0.67  duff (0.41,0.69) 0.17  brus (0.41,0.46) 0.46
+h   0.4: balanced opt chart (c2 0.438, c3 0.512) ratio 0.852 | box (0.420, 0.504) 0.855
+        per-family chart opt: logi (0.51,0.56) 0.08  tria (-0.06,0.56) 0.90  forc (0.49,-0.04) 0.98  vand (0.24,0.56) 0.62  lotk (0.31,0.61) 0.07  pend (0.44,0.39) 0.53  duff (0.49,0.54) 0.27  brus (0.54,0.49) 0.25
+RK4                        test(wide h) 1.000  logi 1.00 tria 1.00 forc 1.00 vand 1.00 lotk 1.00 pend 1.00 duff 1.00 brus 1.00
+constant (wide h)          test(wide h) 1.309  logi 0.37 tria 1.00 forc 1.04 vand 0.77 lotk 0.60 pend 0.66 duff 1.68 brus 4.33
+h-only (wide h) s0         test(wide h) 1.320  logi 0.37 tria 1.00 forc 1.05 vand 0.77 lotk 0.60 pend 0.66 duff 1.69 brus 4.42
+state raw (wide h) s0      test(wide h) 1.115  logi 0.13 tria 1.00 forc 1.06 vand 0.77 lotk 0.52 pend 0.65 duff 0.44 brus 4.35
+h-only (wide h) s1         test(wide h) 1.243  logi 0.35 tria 1.01 forc 1.05 vand 0.58 lotk 0.57 pend 0.64 duff 1.73 brus 4.01
+state raw (wide h) s1      test(wide h) 1.228  logi 0.13 tria 0.98 forc 1.08 vand 1.54 lotk 0.55 pend 0.54 duff 0.43 brus 4.56
+h-only (wide h) s2         test(wide h) 1.253  logi 0.35 tria 1.01 forc 1.06 vand 0.58 lotk 0.57 pend 0.64 duff 1.73 brus 4.09
+state raw (wide h) s2      test(wide h) 0.901  logi 0.23 tria 1.01 forc 1.03 vand 0.89 lotk 0.59 pend 0.53 duff 0.50 brus 2.43
+h-only choice [(0.005, 0.406, 0.543), (0.01, 0.406, 0.543), (0.02, 0.406, 0.543), (0.05, 0.406, 0.543), (0.1, 0.406, 0.543), (0.2, 0.406, 0.543), (0.3, 0.406, 0.543), (0.4, 0.406, 0.543)]
+                                0.005       0.01       0.02       0.05        0.1        0.2        0.3        0.4
+RK4                         1.000[0]   1.000[0]   1.000[0]   1.000[0]   1.000[0]   1.000[0]   1.000[0]   1.000[5] 
+constant (wide h)           0.943[0]   0.940[0]   0.930[0]   0.952[0]   0.938[0]   0.812[0]   1.084[0]   5.356[8] 
+h-only (wide h) s0          0.944[0]   0.940[0]   0.930[0]   0.952[0]   0.938[0]   0.812[0]   1.084[0]   5.352[8] 
+state raw (wide h) s0       0.732[0]   0.700[0]   0.687[0]   0.704[0]   0.646[0]   0.663[0]   0.759[8]   1.182[11] 
+h-only (wide h) s1          0.853[0]   0.866[0]   0.881[0]   0.948[0]   0.953[0]   0.832[0]   1.115[0]   8.734[9] 
+state raw (wide h) s1       0.725[0]   0.715[0]   0.749[0]   0.822[0]   0.651[0]   0.589[0]   0.799[0]   0.931[6] 
+h-only (wide h) s2          0.854[0]   0.865[0]   0.880[0]   0.950[0]   0.954[0]   0.832[0]   1.111[0]   8.372[9] 
+state raw (wide h) s2       0.841[0]   0.761[0]   0.768[0]   0.930[0]   0.699[0]   0.598[0]   0.888[2]   6.416[8] 

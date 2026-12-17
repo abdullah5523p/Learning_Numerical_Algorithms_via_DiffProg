@@ -1,0 +1,731 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,hyperref,tikz,array,enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}\newtheorem{remark}{Remark}
+\theoremstyle{definition}\newtheorem{definition}{Definition}
+\theoremstyle{definition}\newtheorem{example}{Example}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{^{\!\top}}
+\tikzset{v/.style={circle,fill=black,inner sep=1.3pt},e/.style={thick}}
+\newcommand{\tA}{\tikz[baseline=-1mm]{\node[v]{};}}
+\newcommand{\tB}{\tikz[baseline=1mm]{\node[v](r){};\node[v](a)at(0,.35){};\draw[e](r)--(a);}}
+\newcommand{\tC}{\tikz[baseline=1mm]{\node[v](r){};\node[v](a)at(-.2,.35){};\node[v](b)at(.2,.35){};\draw[e](r)--(a);\draw[e](r)--(b);}}
+\newcommand{\tD}{\tikz[baseline=2mm]{\node[v](r){};\node[v](a)at(0,.35){};\node[v](b)at(0,.7){};\draw[e](r)--(a)--(b);}}
+\newcommand{\tE}{\tikz[baseline=1mm]{\node[v](r){};\node[v](a)at(-.25,.35){};\node[v](b)at(0,.35){};\node[v](c)at(.25,.35){};\draw[e](r)--(a);\draw[e](r)--(b);\draw[e](r)--(c);}}
+\newcommand{\tF}{\tikz[baseline=2mm]{\node[v](r){};\node[v](a)at(-.2,.35){};\node[v](b)at(.2,.35){};\node[v](c)at(-.2,.7){};\draw[e](r)--(a)--(c);\draw[e](r)--(b);}}
+\newcommand{\tG}{\tikz[baseline=2mm]{\node[v](r){};\node[v](a)at(0,.35){};\node[v](b)at(-.2,.7){};\node[v](c)at(.2,.7){};\draw[e](r)--(a)--(b);\draw[e](a)--(c);}}
+\newcommand{\tH}{\tikz[baseline=3mm]{\node[v](r){};\node[v](a)at(0,.35){};\node[v](b)at(0,.7){};\node[v](c)at(0,1.05){};\draw[e](r)--(a)--(b)--(c);}}
+
+\title{Learning Runge--Kutta Methods from Data\\is an Identifiability Problem}
+\author{Project summary}
+\date{\today}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Classical numerical methods (quadrature rules, Runge--Kutta schemes) are defined by a handful of coefficients that satisfy
+algebraic \emph{order conditions}. We ask when coefficients learned by fitting data recover that classical structure. Training on
+accuracy alone does not: learned Runge--Kutta tableaux beat RK4 on their training distribution yet are not even consistent.
+Recovery experiments show that what is recovered is decided by the information in the data. We formalize this as identifiability.
+The order conditions are identifiable exactly when a design matrix built from elementary differentials and step sizes has full
+column rank. A bias formula then predicts the minimizer of the data loss, and it separates what the data cannot reveal from
+optimizer failure in every experiment. A rounding-versus-truncation trade-off explains why naive training stalls near order~4.
+A data design that projects the defect onto powers of the step size removes the barrier: order~4 (4 stages) and order~5 (6 stages)
+are recovered from random initializations, from data alone, where the conventional loss fails. Finally, we study learning
+\emph{inside} the family of exact order-4 methods. A pole-free chart of Kutta's two-parameter family lets a network choose the
+method at every step while provably keeping order~4. This halves the error relative to RK4 in-distribution but does not transfer to
+unseen problem families, even though an analytic selector shows the headroom is large. Transfer does work when the information
+enters through the known error formula: a selector that estimates the order-5 error term from the stage values of past steps
+(no extra evaluations of $f$) with a learned Gaussian prior reaches $0.46$ of RK4's error on held-out families. Which part of that
+term a step history can determine is again a rank question.
+\end{abstract}
+
+\tableofcontents
+
+%=====================================================================
+\section{Introduction}
+Many numerical algorithms are short lists of numbers. A quadrature rule is a set of nodes and weights. A Runge--Kutta (RK)
+method for ordinary differential equations (ODEs) is a small table of coefficients. These numbers were derived by hand, from
+Taylor expansions, so that the method is exact on polynomials up to some degree, or accurate up to some power of the step size.
+
+A recent line of work learns such coefficients from data instead: fit the method's output to accurate reference solutions of a
+family of problems and let gradient descent choose the coefficients \cite{guo,gusak,ouala}. Two questions follow.
+\begin{itemize}[nosep]
+\item Does fitting data \emph{rediscover} the classical structure, or does it find something else that merely fits?
+\item When a learned method is better than a classical one on its training problems, is that gain real, and does it carry over
+to new problems?
+\end{itemize}
+This report summarizes a sequence of experiments on these questions and the theory they led to. The thesis is that
+\textbf{recovery is an identifiability problem}: it is governed by what the data can reveal, which can be computed in advance,
+not by the optimizer or the model class.
+
+\paragraph{Contributions.}
+\begin{enumerate}[nosep]
+\item Accuracy-driven training does not recover order conditions (Section~\ref{sec:exp1}). Two mechanisms are responsible:
+problem families that hide some conditions entirely, and trade-offs between orders at finite step size.
+\item In recovery experiments, both for quadrature and for RK, the recovered structure tracks the rank of the map from
+coefficients to data exactly (Section~\ref{sec:exp1}).
+\item Identifiability theory (Section~\ref{sec:theory}): a design-matrix rank criterion, a bias formula that predicts the minimizer
+of the data loss, and an explicit order barrier.
+\item A data design, the \emph{per-order projected loss}, that recovers order~4 and order~5 methods from random initializations
+using data alone (Section~\ref{sec:design}).
+\item Learning inside the exact order-4 family (Section~\ref{sec:adaptive}): a pole-free chart, a wall/removable classification of
+its singularities, a state-dependent method with guaranteed order~4, a systematic negative transfer result for networks, and a free
+history-based selector that does transfer (Section~\ref{sec:history}).
+\end{enumerate}
+
+%=====================================================================
+\section{Background, from scratch}\label{sec:background}
+\subsection{Warm-up: quadrature}
+A quadrature rule approximates an integral by a weighted sum,
+\[
+  \int_{-1}^{1} g(x)\,dx \;\approx\; \sum_{i=1}^m w_i\,g(x_i),
+\]
+with nodes $x_i$ and weights $w_i$. The rule is \emph{exact to degree} $D$ if it integrates every polynomial of degree $\le D$
+exactly. By linearity, that is equivalent to the \emph{moment equations}
+\[
+  \sum_i w_i x_i^k=\int_{-1}^1x^k\,dx\qquad (k=0,\dots,D).
+\]
+There are $2m$ unknowns. The best one can hope for is $D=2m-1$, and that is attained by a unique rule, \emph{Gauss--Legendre}
+quadrature. The nodes are the roots of the degree-$m$ Legendre polynomial.
+
+Learning a rule from data means: draw functions $g$ with known integrals, and fit $(x,w)$ to minimize squared integration error.
+Whether this finds Gauss--Legendre depends on whether the functions seen in training determine all $2m$ moments. This is the
+simplest instance of the identifiability question.
+
+\subsection{ODEs and one-step methods}
+We solve $y'(t)=f(t,y)$, $y(t_0)=y_0$, with $y\in\R^d$. A one-step method advances an approximation $y_n\approx y(t_n)$ by a
+step $h$. Euler's method is $y_{n+1}=y_n+hf(t_n,y_n)$: it follows the tangent. An explicit \emph{$s$-stage Runge--Kutta method}
+samples the slope $s$ times inside the step and averages:
+\[
+  k_i=f\Big(t_n+c_ih,\;y_n+h\sum_{j<i}a_{ij}k_j\Big)\quad(i=1,\dots,s),\qquad
+  y_{n+1}=y_n+h\sum_i b_ik_i .
+\]
+The coefficients form the \emph{Butcher tableau} $(A,b)$, with $A$ strictly lower triangular and $c=A\mathbf 1$. Classical RK4
+has $c=(0,\tfrac12,\tfrac12,1)$, $b=(\tfrac16,\tfrac13,\tfrac13,\tfrac16)$, and $a_{21}=a_{32}=\tfrac12$, $a_{43}=1$.
+
+\paragraph{Error and order.} The \emph{local error} is the error made in one step from the exact solution,
+$\delta_h(y)=\Phi_h(y)-\varphi_h(y)$. Here $\Phi_h$ is the method's step map and $\varphi_h$ is the exact flow over time $h$. The
+method has \emph{order $p$} if $\delta_h=O(h^{p+1})$ for every smooth $f$. Errors accumulate over the $T/h$ steps needed to reach
+time $T$, so the \emph{global error} is $O(h^p)$. Halving $h$ divides it by $2^p$. In experiments, order is measured as the slope
+of $\log(\text{error})$ against $\log h$.
+
+\paragraph{From error ratios to cost.} For an order-$p$ method, multiplying the error by $r$ is worth the same as changing the
+number of steps by the factor $r^{1/p}$. We report mean-squared-error (MSE) ratios. An MSE ratio $r$ for an order-4 method
+therefore means a fraction $1-r^{1/8}$ of the steps is saved: $r=0.5$ saves about $8\%$, and $r=0.25$ about $16\%$.
+
+\subsection{Where order conditions come from}
+Expand both the exact solution and the method in powers of $h$ and match terms. Write $f=f(y)$ (autonomous; time can always be
+added as an extra state component), $f'$ for the Jacobian and $f''(u,v)$ for the second derivative applied to two vectors. The
+exact solution satisfies $y''=f'f$ and $y'''=f''(f,f)+f'f'f$, so
+\[
+  y(t+h)=y+hf+\tfrac{h^2}{2}f'f+\tfrac{h^3}{6}\big(f''(f,f)+f'f'f\big)+O(h^4).
+\]
+For a two-stage method, $k_1=f$ and $k_2=f(y+ha_{21}f)=f+hc_2f'f+\tfrac{h^2c_2^2}{2}f''(f,f)+O(h^3)$, hence
+\[
+  y_1=y+h(b_1+b_2)f+h^2b_2c_2\,f'f+\tfrac{h^3}{2}b_2c_2^2\,f''(f,f)+O(h^4).
+\]
+Matching coefficients gives order~1 iff $b_1+b_2=1$ (\emph{consistency}) and order~2 iff in addition $b_2c_2=\tfrac12$. For order~3,
+the vectors $f''(f,f)$ and $f'f'f$ are different in general, so each needs its own condition. A two-stage method never produces
+the term $f'f'f$ at order $h^3$, so it cannot have order~3.
+
+\paragraph{Trees.} The vectors appearing at order $h^q$ are the \emph{elementary differentials} $F_\tau$. They are indexed by
+\emph{rooted trees} $\tau$ with $q$ vertices: a vertex with $k$ children stands for the $k$-th derivative of $f$, applied to the
+elementary differentials of its subtrees (Table~\ref{tab:trees}). The general expansion is the \emph{B-series}
+\cite{butcher,hnw}:
+\begin{equation}\label{eq:bseries}
+  \delta_h(y)=\sum_{\tau}\frac{h^{|\tau|}}{\sigma(\tau)}\Big(\Phi_\tau(A,b)-\frac1{\gamma(\tau)}\Big)F_\tau(y).
+\end{equation}
+Here $|\tau|$ is the number of vertices, $\sigma(\tau)$ and $\gamma(\tau)$ are combinatorial integers (symmetry and density), and
+the \emph{elementary weight} $\Phi_\tau$ is a polynomial in the coefficients. We call
+\[
+  r_\tau=\Phi_\tau-1/\gamma(\tau)
+\]
+the \emph{order residual} of $\tau$. A method has order $p$ iff $r_\tau=0$ for every tree with $|\tau|\le p$. The numbers of
+trees of orders $1,\dots,6$ are $1,1,2,4,9,20$, so order~4 needs 8 conditions and order~5 needs 17.
+
+\begin{table}[t]\centering\small
+\caption{Rooted trees through order 4, their elementary differentials and order conditions. Sums run over stages, with
+$c_i=\sum_j a_{ij}$.}\label{tab:trees}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{cccccl}\toprule
+order & tree & $F_\tau$ & $\gamma$ & $\sigma$ & condition $\Phi_\tau=1/\gamma$\\\midrule
+1 & \tA & $f$ & 1 & 1 & $\sum b_i=1$\\
+2 & \tB & $f'f$ & 2 & 1 & $\sum b_ic_i=1/2$\\
+3 & \tC & $f''(f,f)$ & 3 & 2 & $\sum b_ic_i^2=1/3$\\
+  & \tD & $f'f'f$ & 6 & 1 & $\sum b_ia_{ij}c_j=1/6$\\
+4 & \tE & $f'''(f,f,f)$ & 4 & 6 & $\sum b_ic_i^3=1/4$\\
+  & \tF & $f''(f'f,f)$ & 8 & 1 & $\sum b_ic_ia_{ij}c_j=1/8$\\
+  & \tG & $f'f''(f,f)$ & 12 & 2 & $\sum b_ia_{ij}c_j^2=1/12$\\
+  & \tH & $f'f'f'f$ & 24 & 1 & $\sum b_ia_{ij}a_{jk}c_k=1/24$\\\bottomrule
+\end{tabular}
+\end{table}
+
+Two facts are used repeatedly. First, if $f$ is linear, $f=Jy$, then every derivative beyond the first vanishes, and only the
+``tall'' trees (chains) survive, with $F_\tau=J^qy$. Second, an $s$-stage explicit method can have order at most $s$ for
+$s\le4$. Orders above 4 need more stages than the order: order 5 needs 6 stages.
+
+\subsection{The family of four-stage, order-four methods}
+Eight conditions on ten coefficients leave two free parameters. Kutta \cite{kutta} showed that every 4-stage order-4 method has
+$c_4=1$. For generic $(c_2,c_3)$ the whole tableau is a rational function of $(c_2,c_3)$: $b$ solves the Vandermonde system
+$\sum_ib_ic_i^k=1/(k+1)$, $k=0,\dots,3$, and
+\[
+  a_{32}=\frac{c_3(c_3-c_2)}{2c_2(1-2c_2)},\quad
+  a_{42}=\frac{(1-c_2)\big(c_2+c_3-1-(2c_3-1)^2\big)}{2c_2(c_3-c_2)D},\quad
+  a_{43}=\frac{(1-2c_2)(1-c_2)(1-c_3)}{c_3(c_3-c_2)D},
+\]
+with $D=6c_2c_3-4(c_2+c_3)+3$. This \emph{Kutta chart} is singular on the lines $c_2\in\{0,\tfrac12,1\}$, $c_3\in\{0,1\}$,
+$c_2=c_3$ and on the hyperbola $D=0$. Classical RK4 sits at a singular point, $(\tfrac12,\tfrac12)$. All members of the family
+agree up to $O(h^5)$. They differ in the size of the $h^5$ error term, which varies with $(c_2,c_3)$. \emph{Ralston} (1962)
+\cite{ralston} chose $c_2=0.4$, $c_3=(14-3\sqrt5)/16\approx0.456$ to minimize a worst-case bound on that term. RK4 is optimal in no
+such sense; it is the classical choice because its coefficients are simple.
+
+%=====================================================================
+\section{The learning problem}\label{sec:setup}
+\paragraph{Parameters and data.} The parameters $\theta$ are the coefficients (nodes and weights, or a tableau). The data are
+problems with accurate reference answers:
+\begin{itemize}[nosep]
+\item for quadrature, random polynomials with exact integrals;
+\item for ODEs, short trajectories, or single steps, from parametrized families of ODEs with analytic or highly accurate reference
+solutions.
+\end{itemize}
+The loss is the mean squared error between the method's output and the reference. No order conditions enter the loss unless
+stated.
+
+\paragraph{Problem families.} Two sets of ODE families are used (definitions in Appendix~\ref{app:families}).
+\begin{itemize}[nosep]
+\item The \emph{four-family set}: damped rotation (linear), two logistic equations, a nonlinear triangular system, and forced
+decay. Each has 2-dimensional state, random parameters, a random initial state, and step sizes $h\in\{0.05,0.1,0.2\}$.
+\item The \emph{eight-family suite}: logistic, triangular, forced decay, van der Pol, Lotka--Volterra, damped pendulum, Duffing,
+and Brusselator. It is used for the later experiments.
+\end{itemize}
+All computations are in double precision.
+
+\paragraph{Recovery.} A learned tableau has \emph{recovered} order $p$ if all order residuals through order $p$ are below a small
+threshold ($10^{-6}$ to $10^{-8}$, stated per experiment) and its measured convergence slope is $p$. A learned quadrature rule has
+recovered Gauss--Legendre if every node and weight is within $10^{-7}$.
+
+%=====================================================================
+\section{Experiments I: does fitting data recover the classical rules?}\label{sec:exp1}
+\subsection{Quadrature: recovery tracks rank}
+\paragraph{Motivation.} Quadrature is the simplest test: the target (Gauss--Legendre) is unique, and the loss is a polynomial in
+the unknowns.
+
+\paragraph{Exact expected loss.} Training on the exact expected error over random polynomials recovered Gauss--Legendre in
+20/20 runs (2, 3, 4 and 8 nodes) when the polynomials were drawn in the orthonormal Legendre basis. The largest node error was
+$2\times10^{-11}$. Drawn as monomials, recovery was 15/20, and all five 8-node runs failed. The difference is conditioning: the
+moment Jacobian has condition number about 8 in Legendre coordinates against about $8\times10^4$ with monomials. The failed runs
+had tiny training loss (moment residual $3\times10^{-5}$) but node errors of order $0.1$: a small loss is not evidence of
+recovery.
+
+\paragraph{Finite data.} Next, rules were trained on $N$ random polynomials with exact integrals (5 seeds per setting).
+Table~\ref{tab:quad} shows that recovery follows the \emph{local rank} of the map from coefficients to data, i.e.\ the rank of
+its Jacobian. Rank-deficient data were fit to training error $\sim10^{-30}$ with wrong coefficients (errors $0.01$--$0.5$).
+Full-rank data recovered Gauss--Legendre even with every constraint removed: no positivity, no normalization, no restriction of
+the nodes to $[-1,1]$.
+
+\begin{table}[h]\centering\small
+\caption{Quadrature from finite data ($m$ nodes, 5 seeds per setting).}\label{tab:quad}
+\begin{tabular}{lccc}\toprule
+training data & recovered ($m=3$) & recovered ($m=4$) & local rank / parameters ($m=4$)\\\midrule
+$N=m$ polynomials & 0/5 & 0/5 & 4/7\\
+$N=2m$ & 5/5 & 5/5 & 7/7\\
+$N=4m$, no constraints at all & 5/5 & 5/5 & 8/8\\
+max degree $2m-2$ & 0/5 & 0/5 & 6/7\\
+even polynomials only & 0/5 & 0/5 & 3/7\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Runge--Kutta on trajectory data}
+\paragraph{Motivation.} The obvious way to learn an ODE solver: roll it out for a few steps on the four-family set and minimize
+the error against the exact solution.
+
+\paragraph{Result.} Table~\ref{tab:rk} (medians over 5 seeds). The free 4-stage tableau reduced held-out error by 57\% relative
+to RK4, at the training step sizes. But it was not even consistent: $\sum b_i\ne1$ (median defect $3\times10^{-5}$). As
+$h\to0$ the error therefore stops decreasing, and the measured slope is $\approx0$. Imposing only $\sum b_i=1$ gave slope 1. A
+soft penalty on the order residuals reduced the defects but never zeroed consistency. Only hard constraints gave order 4, and
+then the accuracy gain disappeared.
+
+\begin{table}[h]\centering\small
+\caption{Learned tableaux trained on 4-step trajectories (four-family set, $h\in\{0.05,0.1,0.2\}$).}\label{tab:rk}
+\begin{tabular}{llcc}\toprule
+stages & method & held-out RMSE & convergence slope\\\midrule
+4 & free & $5.4\times10^{-6}$ & $-0.04$\\
+4 & consistency $\sum b_i=1$ imposed & $5.6\times10^{-6}$ & $0.97$\\
+4 & soft order penalty & $6.0\times10^{-6}$ & $-0.03$\\
+4 & hard order 4 (learned within Kutta family) & $1.24\times10^{-5}$ & $4.01$\\
+4 & classical RK4 & $1.25\times10^{-5}$ & $4.01$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Diagnosis.} Two mechanisms are at work.
+\begin{enumerate}[nosep]
+\item \emph{The loss rewards accuracy at the training step sizes, not order.} Leaving a low-order residual slightly nonzero costs
+$\sim h^q r_\tau$ at the training $h$. That can be outweighed by cancelling higher-order error there. Smaller training steps make
+the trade less favourable, and indeed the defects fell with $h$. In a 2-stage experiment at fixed horizon, the consistency defect
+scaled like $h^2$ and the order-2 defect like $h$. Section~\ref{sec:theory} predicts this scaling.
+\item \emph{The linear trap: the data can hide conditions entirely.} The squared error is dominated by the linear rotation
+family: 97.8\% of RK4's training loss (Figure~\ref{fig:trap}a). For a linear ODE only the four tall-tree conditions matter, so
+almost all of the loss cannot see the other four order-4 conditions. Consequently every order-4 method is indistinguishable on 98\%
+of the loss. This is an evaluation pitfall for learned solvers in general: on linear benchmarks all $s=p\le4$ methods coincide.
+\end{enumerate}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/paper_fig1.png}
+\caption{(a) Share of the training loss per family. (b) Balanced loss over Kutta's $(c_2,c_3)$ chart: walls (red) and
+removable singular lines (dashed), special families (circles) and Ralston's method (diamond); see Section~\ref{sec:adaptive}.}
+\label{fig:trap}
+\end{figure}
+
+\subsection{Recovery experiments for RK}
+\paragraph{Engineered data.} On triangular polynomial ODEs started at the origin, one RK step's error is \emph{exactly} a linear
+map of the 8 order residuals. Fitting endpoints with no order penalty then gives the results in Figure~\ref{fig:rank}. When the
+data constrain only some order levels (1 or 2 problems, or linear terms only), training fits perfectly and the fitted method has
+exactly the constrained order: slope 2 at rank 4/8, and slope 3 at rank 6/8. At full rank, 2/5 runs recovered order 4 (genuine
+order-4 tableaux different from RK4). The others stalled in a badly scaled region of coefficient space. Full rank is necessary but
+not sufficient for a given optimizer.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.8\linewidth]{figures/paper_fig2.png}
+\caption{Engineered RK data: rank of the data-to-residual map against the convergence slope of the fitted method (5 seeds per
+setting).}\label{fig:rank}
+\end{figure}
+
+\paragraph{Natural data.} Single steps from the four-family set, fitted with errors divided by $|h|^s$:
+\begin{itemize}[nosep]
+\item With positive steps $\{0.05,0.1,0.2\}$, every seed converged to the same inconsistent tableau.
+\item With signed steps $\pm h$, 2-stage fits recovered order 2 to accuracy $\sim h^2$.
+\item 4-stage fits with signed steps recovered orders 1--3 but not order 4, which got \emph{worse} as $|h|$ shrank ($2\times10^{-3}$
+at $\pm0.2$, $0.14$ at $\pm0.0125$).
+\end{itemize}
+Was the information missing, or did the optimizer fail? Answering that requires theory.
+
+%=====================================================================
+\section{Theory: identifiability}\label{sec:theory}
+\subsection{The design matrix}
+Data are states $y_1,\dots,y_N$, step sizes $h_1,\dots,h_m$ (signed, nonzero) with weights $w_j>0$, and targets
+$\varphi_{h_j}(y_i)+\eta_{ij}$, where $\eta$ is noise or rounding. The loss is $L(\theta)=\|W(\delta(\theta)-\eta)\|^2$, where
+$\delta$ stacks the local errors $\delta_{h_j}(y_i)$. Truncating \eqref{eq:bseries} at order $P$ leaves a remainder
+$\|\rho_P\|\le C_P|h|^{P+1}$.
+
+\begin{definition}
+For each order $k$, the \emph{excitation matrix} $M_k$ has rows indexed by (sample $i$, component $c$) and one column per tree of
+order $k$, with entries $F_\tau(y_i)_c/\sigma(\tau)$. The \emph{design matrix} $G_q$ has rows indexed by (step $j$, sample $i$,
+component $c$) and one column per tree with $|\tau|\le q$, with entries $w_jh_j^{|\tau|}F_\tau(y_i)_c/\sigma(\tau)$. By
+\eqref{eq:bseries},
+\[
+  W\delta(\theta)=G_q\,r_{\le q}(\theta)+G_{>q}\,r_{>q}(\theta)+W\rho .
+\]
+\end{definition}
+
+So the data see the residuals only through $G$. Which residuals are visible is a question of rank.
+
+\begin{proposition}[Rank criterion]\label{prop:rank}
+Let $T_q$ be the number of trees of order $\le q$.
+\begin{enumerate}[nosep]
+\item[(a)] If $\operatorname{rank}G_q<T_q$, there is $u\neq0$ with $G_qu=0$. Residual vectors $r$ and $r+u$ produce identical data
+up to terms of order $>q$. When those terms vanish at the sample states (as for the engineered problems), the zero set of the
+noise-free loss is $\{\theta:r_{\le q}(\theta)\in\ker G_q\}$. That set is strictly larger than the set of order-$q$ methods
+whenever the achievable residuals meet $\ker G_q\setminus\{0\}$.
+\item[(b)] If $\operatorname{rank}G_q=T_q$, the residuals are a Lipschitz function of the data, up to higher-order terms:
+$r_{\le q}=G_q^+\big(W(\delta+\eta)-G_{>q}r_{>q}-W\rho\big)$, with $\|G_q^+\|=\sigma_{\min}(G_q)^{-1}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Linear algebra applied to the displayed identity; $G_q^+$ is a left inverse when $G_q$ has full column rank.
+\end{proof}
+
+\begin{lemma}[A sufficient design]\label{lem:design}
+If every $M_k$, $k\le q$, has full column rank and the data contain at least $q$ distinct nonzero step sizes, then $G_q$ has full
+column rank.
+\end{lemma}
+\begin{proof}
+Let $G_qu=0$ with $u=(u_1,\dots,u_q)$ split by order. For each fixed $(i,c)$, $\sum_kh_j^k(M_ku_k)_{ic}=0$ for every $j$. This is
+a polynomial in $h$ of degree $\le q$ without constant term, vanishing at $q$ distinct nonzero points. The matrix $(h_j^k)$ has
+determinant $\prod_jh_j\prod_{j<l}(h_l-h_j)\neq0$, so $M_ku_k=0$ for every $k$, and therefore $u=0$.
+\end{proof}
+
+\begin{remark}
+The joint criterion is the sharp one. A single step size suffices when $[M_1,\dots,M_q]$ has full column rank. Separation in $h$ is
+needed when elementary differentials of different orders are collinear across the states, as for $f=\lambda y$. Signed pairs $\pm h$
+separate even from odd orders. The criterion identifies residuals, not the tableau itself, because different tableaux can share
+all residuals.
+\end{remark}
+
+\begin{corollary}[Degeneracies]
+Linear $f$: each $M_k$ has rank 1, so only the tall-tree conditions are identifiable. This is the linear trap. Polynomial $f$ of
+degree $n$: trees with a vertex of more than $n$ children have $F_\tau\equiv0$. Autonomous scalar $f$: some elementary
+differentials coincide from order 4 on.
+\end{corollary}
+
+These degeneracies are classical \cite{butcher,hnw,bp}. The proposition makes them a computable check on a given data set.
+Elementary differentials of any order can be computed exactly with nested forward-mode automatic differentiation. For a random
+6-stage tableau, the B-series through order 7 matches the true local error with an $O(h^8)$ remainder. Table~\ref{tab:ranks}
+gives the ranks. They reproduce the engineered ranks 4, 6, 8 and 4 (out of 8) of Figure~\ref{fig:rank} exactly. They also show
+that the four-family set is full rank through order 4, so for the natural-data experiments the information \emph{was} present.
+
+\begin{table}[h]\centering\small
+\caption{Rank / number of trees of $M_k$ for the problem sets used.}\label{tab:ranks}
+\begin{tabular}{lcccccc}\toprule
+problem set & $k=1$ & 2 & 3 & 4 & 5 & 6\\\midrule
+engineered, 1 problem & 1/1 & 1/1 & 1/2 & 1/4 & -- & --\\
+engineered, $\ge4$ problems & 1/1 & 1/1 & 2/2 & 4/4 & -- & --\\
+rotation (linear) & 1/1 & 1/1 & 1/2 & 1/4 & 1/9 & 1/20\\
+four-family set & 1/1 & 1/1 & 2/2 & 4/4 & 7/9 & 9/20\\
+van der Pol (cubic) & 1/1 & 1/1 & 2/2 & 4/4 & 8/9 & 17/20\\
+eight-family suite & 1/1 & 1/1 & 2/2 & 4/4 & 9/9 & 20/20\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What the data minimizer is}
+An $s$-stage method of maximal order $p$ cannot zero its order-$(p+1)$ residuals. Least squares absorbs them into the lower ones.
+
+\begin{proposition}[Bias of the data minimizer]\label{prop:bias}
+Let $\theta^\ast$ have order $p$. Assume (i) $G_p$ has full column rank and (ii) the order conditions are regular at $\theta^\ast$,
+i.e.\ $Dr_{\le p}(\theta^\ast)$ is onto. Then a local minimizer $\hat\theta$ of $L$ near $\theta^\ast$ satisfies
+\[
+  r_{\le p}(\hat\theta)=-G_p^{+}\big(G_{>p}\,r_{>p}(\hat\theta)+W\rho-W\eta\big)\,\big(1+O(h_{\max})\big).
+\]
+\end{proposition}
+\begin{proof}[Proof sketch]
+By (ii) and the implicit function theorem, $u=r_{\le p}(\theta)$ extends to local coordinates $(u,v)$. Then
+$L=\|G_pu+G_{>p}r_{>p}(u,v)+W\rho-W\eta\|^2$. Stationarity in $u$ gives
+$(G_p+G_{>p}\partial_ur_{>p})\tr(\cdots)=0$. Relative to the order-$k$ block of $G_p$, each column of $G_{>p}$ carries at least one
+extra factor of $h$. Dropping that term leaves the normal equations of linear least squares in $u$.
+\end{proof}
+
+Figure~\ref{fig:bias} tests the formula on every natural-data setting. For each, we computed the minimizer reached from a
+classical warm start and the formula evaluated there. They agree to about two digits in 9 of 10 settings. In the last setting
+the warm start stopped above the prediction, plausibly because the solver terminated early at that conditioning; we did not verify
+this. The comparison with the random-initialization runs settles the earlier question.
+\begin{itemize}[nosep]
+\item With positive steps (2 or 4 stages) and with signed 2-stage steps, the random runs sit \emph{on} the prediction. The
+inconsistent tableau of the positive-step runs \emph{is} the data minimizer, so better optimization would not have helped.
+\item With signed 4-stage steps, the data minimizer has residual $\le3\times10^{-4}$, but random runs stopped at $0.01$--$0.2$. The
+information was present and the optimizer failed.
+\end{itemize}
+The same formula explains the step-size scaling seen in the trajectory experiments. With $G_p=MD_h$ and $D_h=\mathrm{diag}(h^{|\tau|})$,
+the order-$q$ bias scales like $h^{p+1-q}$.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.62\linewidth]{figures/paper_fig3.png}
+\caption{Predicted versus achieved residual of the data minimizer (filled) and of the random-initialization runs (open).}
+\label{fig:bias}
+\end{figure}
+
+\subsection{The order barrier}
+\begin{corollary}[Order barrier]\label{cor:barrier}
+With a single step size $h$ and noise level $\varepsilon$, the error in the identified order-$q$ residuals satisfies
+\[
+  E_q(h)\lesssim a\,h^{p+1-q}+b\,\varepsilon\,h^{-q},\qquad
+  \min_hE_q\asymp a^{q/(p+1)}(b\varepsilon)^{(p+1-q)/(p+1)},
+\]
+with $a=\|M^+M_{>p}\|\|r_{>p}\|$ and $b=\|M^+\|$.
+\end{corollary}
+Truncation bias falls as $h$ shrinks, while rounding error, amplified by $h^{-q}$, grows. In double precision
+($\varepsilon\approx10^{-16}$) with $p=4$, the best achievable accuracies are about $10^{-13},10^{-10},10^{-7},10^{-4}$ for
+$q=1,\dots,4$. The window of useful $h$ narrows with $q$ and closes at $q=4$ (Figure~\ref{fig:barrier}): \emph{order 4 cannot be
+pinned below $\sim10^{-4}$ from one step size}. This is the classical Richardson / numerical-differentiation trade-off, applied
+here to learning order conditions.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.66\linewidth]{figures/paper_fig4.png}
+\caption{Error of the identified residuals against the (single) step size, four-family set. Dotted lines:
+$\varepsilon^{(5-q)/5}$.}\label{fig:barrier}
+\end{figure}
+
+%=====================================================================
+\section{A data design that removes the barrier}\label{sec:design}
+The theory says what good data look like: the excitation matrices must have full rank, the orders must be separated, and each order
+must be weighted on its own scale. The conventional loss divides every error by the same $|h|^s$. Relative to order $q$, that
+over-weights order 1 by $h^{q-1}$, roughly $10^6$ at $|h|\approx0.01$ for order 4.
+
+\begin{proposition}[Per-order projected loss]\label{prop:projected}
+Take $m\ge Q\ge p$ distinct nonzero step sizes and the Vandermonde matrix $V_{jk}=h_j^k$, $k=1,\dots,Q$. For each state form
+$E_k=\sum_j(V^+)_{kj}\,\delta_{h_j}$. Then
+\[
+  E_k=\sum_{|\tau|=k}\frac{r_\tau}{\sigma(\tau)}F_\tau+\sum_{n>Q}(V^+v_n)_k\sum_{|\tau|=n}\frac{r_\tau}{\sigma(\tau)}F_\tau,
+  \qquad v_n=(h_j^n)_j,\quad|(V^+v_n)_k|=O(h_{\max}^{\,n-k}).
+\]
+The loss $\sum_{k\le p}\|E_k\|^2/s_k^2$, where $s_k$ is the root-mean-square size of the target's own order-$k$ coefficient,
+equals $\sum_k\|M_kr_k\|^2/s_k^2$ up to contamination of order $h_{\max}^{Q+1-k}$. It splits into independent blocks, one per order,
+each conditioned by $M_k$ alone. If every $M_k$ has full column rank, its zero set is the set of order-$p$ methods.
+\end{proposition}
+The construction only uses data: one-step targets at several signed step sizes from the same states. It is a finite-difference-in-$h$
+analogue of the derivative-based order regularizer of Guo et al.\ \cite{guo}, which requires access to $f$.
+
+\paragraph{Results.} Random initializations, the same trust-region least-squares solver and the same budget for every loss
+(Figure~\ref{fig:design}):
+\begin{itemize}[nosep]
+\item \textbf{4 stages}, four-family set, $h\in\pm\{0.05,0.1,0.15,0.2\}$. The projected loss recovered order 4 in \textbf{10/10}
+runs (residuals $\approx5\times10^{-8}$, slope $4.000$). The conventional loss on the same data recovered 0/10, and 0/10 with
+positive steps only. Solving the order conditions directly recovered 5/10: those failures stalled at residuals near $10^{-5}$ at the
+iteration limit.
+\item \textbf{6 stages, order 5}: seven suite families, 12 signed step sizes at Chebyshev spacing with $|h|\le0.1$, $Q=12$. The
+projected loss recovered all 17 order-5 conditions in \textbf{10/10} runs (residuals $\approx10^{-8}$). The recovered methods
+converge at rate 5, like Cash--Karp's 5th-order method, on a test set that includes the held-out Brusselator. The conventional
+loss recovered 0/10, and 0/10 with positive steps only: in every one of those runs the order-1 to order-3 residuals were small
+($\lesssim10^{-5}$) but the order-5 residual stalled between $2\times10^{-3}$ and $10$ at the iteration limit. Solving the order
+conditions directly recovered 10/10.
+\end{itemize}
+Design still matters, as Proposition~\ref{prop:projected} predicts. With $|h|$ up to $0.2$, the Brusselator's large derivatives
+contaminated the projection at the $10^{-2}$ level, so it was held out of training. Even the best design leaves a relative floor of
+about $3\times10^{-7}$ at order 5: the barrier reappears through the noise amplification of $V^+$.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/paper_fig5.png}
+\caption{(a) Recovery from 10 random initializations per loss (b) Global error of the ten 6-stage
+tableaux learned from data, against Cash--Karp.}\label{fig:design}
+\end{figure}
+
+%=====================================================================
+\section{Learning inside the order-four family}\label{sec:adaptive}
+\paragraph{Motivation.} If order is guaranteed by construction, what is left to learn? The two Kutta parameters $(c_2,c_3)$ can be
+chosen \emph{differently at every step}, from information at the start of the step, without losing order: each step is an exact
+order-4 method. If the coefficients stay bounded, the local error is uniformly $O(h^5)$ and the global error $O(h^4)$
+\cite{ikm}. A network $g_\theta$ mapping the current state to $(c_2,c_3)$ can then adapt the method to the local dynamics.
+
+\subsection{Geometry of the Kutta chart}
+The chart's singular set (Section~\ref{sec:background}) raises a practical question: can the network cross a singular line?
+Approaching each line from distance $\delta=10^{-1}$ down to $10^{-5}$, we tracked the coefficients, the distance of the stage points
+from $y$, and the loss.
+\begin{itemize}[nosep]
+\item \textbf{Walls}: $c_2=\tfrac12$ and the hyperbola $D=0$. A weight vanishes there ($b_4\propto D$; $a_{43}\propto1-2c_2$), so
+another coefficient must blow up to keep the order conditions, and one stage is evaluated about $h/\delta$ away from $y$. On
+nonlinear problems the loss grows like $\delta^{-2}$. On linear problems it does not: there every order-4 method gives the same step
+$R(hJ)y$.
+\item \textbf{Removable}: $c_2=c_3$, $c_2=0$, $c_3=0$, $c_2=1$, $c_3=1$. Two stages merge, and the diverging coefficients come in
+opposite-sign pairs multiplying a difference of nearly equal slopes. The loss converges and the stage points stay bounded. Only the
+coordinates fail, not the method.
+\item \textbf{Special points}: $(\tfrac12,\tfrac12)$ (RK4), $(1,\tfrac12)$ and $(\tfrac12,0)$. The limits along different directions
+are different order-4 methods, and they trace out exactly Kutta's classical one-parameter special families. For example, at
+$(1,\tfrac12)$ the limits satisfy $a_{42}=-1/(12b_4)$, $a_{43}=1/(3b_4)$.
+\end{itemize}
+The special families themselves are classical. What is new is the split into walls and removable lines and the directional-limit
+description. Practically, a network should live in a pole-free region. We use the box $[0.08,0.42]\times[0.47,0.72]$, chosen by
+validation, in which $\max|a_{ij}|\le24$ (Figure~\ref{fig:trap}b). A sigmoid maps the network output into the box. Every output is
+therefore an order-4 method with bounded coefficients, and gradient training is stable.
+
+\subsection{State-dependent tableaux}
+\paragraph{Setup.} Eight-family suite. Step sizes $h\in\{0.01,0.02,0.05,0.1,0.2,0.3\}$ (a 30-fold range). Loss: mean over
+(family, $h$) groups of log trajectory MSE, which needs no reference method. Metric: geometric mean over groups of MSE / MSE(RK4).
+Features: the state, $\log h$, and the Euler increment $hk_1$. Two references:
+\begin{itemize}[nosep]
+\item a \emph{greedy oracle} that, at each step, picks the box tableau with the smallest one-step error against a fine reference;
+\item an analytic \emph{leading-error selector} that computes the exact order-5 elementary differentials and picks the box tableau
+minimizing the predicted $h^5$ error term.
+\end{itemize}
+
+\paragraph{In-distribution.} The learned state-dependent tableau reached $0.49$--$0.52$ (3 seeds), i.e.\ half of RK4's MSE,
+about 8\% fewer steps. That compares with $0.73$ for the best learned constant tableau and $0.75$ for Ralston, with order 4 kept
+(slopes $3.9$--$4.0$ on all families). Training over the wide $h$ range matters. Models trained only on $h\in\{0.05,0.1,0.2\}$
+were $1.5$--$1.8\times$ \emph{worse} than RK4 at $h=0.005$--$0.01$, whereas wide-$h$ training gave $0.7$--$0.85$ there. The gain comes
+from the state, not from $h$: a model given only $h$ gained little.
+
+\paragraph{Transfer.} Leave-one-family-out: train on 7 families, test on the 8th, for each family (Table~\ref{tab:transfer},
+Figure~\ref{fig:adaptive}). On held-out families no learned network beat Ralston's untrained method. This held across feature
+sets (state, scale-free, previous-step history), 4$\times$ more training data, imitation of the oracle (both behaviour cloning and
+on-policy local-error training), and exact elementary differentials as input features. The best of these, at $0.67$--$0.74$, only
+matched Ralston. Yet the headroom is large: the oracle reaches $0.17$ and the selector $0.25$ on held-out families. The information
+needed to transfer exists, since the selector uses it. Networks trained on the data simply do not learn to use it across families.
+
+\begin{table}[h]\centering\small
+\caption{Geometric mean of MSE/MSE(RK4): in-distribution (the 7 training families) and held out (8 folds, geometric mean).
+Ranges are over 2 seeds.}\label{tab:transfer}
+\begin{tabular}{lcc}\toprule
+method & in-distribution & held-out family\\\midrule
+greedy oracle (reference, uses the true solution) & -- & 0.17\\
+leading-error selector (exact derivatives, no training) & 0.24 & 0.25\\\midrule
+network: state, $\log h$, $hk_1$ & 0.48 & 1.03--1.14\\
+network: scale-free features & 0.58 & 1.12\\
+network: previous-step history & 0.56--0.57 & 0.92--0.93\\
+network: imitating the oracle (384 / 1536 problems) & -- & 0.80--0.94\\
+network: exact elementary differentials as features & -- & 0.67--0.78\\
+best learned constant tableau & 0.66 & 0.84\\\midrule
+Ralston (1962), no training & 0.75 & 0.75\\
+3/8 rule & 0.94 & 0.94\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=.9\linewidth]{figures/paper_fig6.png}
+\caption{State-dependent order-4 tableaux: in-distribution versus held-out family. Top axis: steps saved.}\label{fig:adaptive}
+\end{figure}
+
+\paragraph{Interpretation.} Within one family, a few cheap features determine which member of the order-4 family is best.
+Across families they do not, because the best choice depends on the elementary differentials of order 5. By the analysis of
+Section~\ref{sec:theory}, those are a different and family-specific object. The selector computes them directly. The networks would
+have to infer them from features that, on a new family, carry different information.
+
+\begin{remark}[Scalar problems]
+For a scalar ODE, the $h^5$ error term is a single number. The two Kutta parameters can often be chosen to make it vanish, which
+yields a 4-stage method of local order 5 at every step. We confirmed global order $\approx5$ on nonlinear scalar problems. It fails,
+as the tree analysis predicts, for linear problems (only the tall tree survives, and its coefficient is $-1/120$ for every 4-stage
+method) and near equilibria. A related construction using radial basis functions is due to Gu, Chen and Jung \cite{gcj}.
+\end{remark}
+
+\subsection{Free derivative information from the step history}\label{sec:history}
+\paragraph{Motivation.} The selector transfers because it uses the order-5 elementary differentials, but computing them costs many
+evaluations of $f$ and its derivatives. Some of that information is already available for free: the integrator has evaluated $f$
+at the 16 stage points of the last four steps. We ask how much of the order-5 information those values contain, and whether a
+selector built on them transfers.
+
+\paragraph{What the history determines: a rank question.} Every quantity an RK integrator computes, including the stage
+derivatives of past steps, is a B-series around the current point $y_n$, with universal coefficients. We read those coefficients
+off the tree system $z_\tau'=\prod_{c\in\text{children}(\tau)}z_c$, started at $z=0$ and stepped backwards through the past
+tableaux. A linear combination of history vectors equals $h^4\sum_{|\tau|=5}u_\tau F_\tau/\sigma(\tau)+O(h^5)$ exactly when it
+cancels every tree of order $\le4$. The obtainable $u$ form a subspace $U$, and the question is the same rank question as in
+Section~\ref{sec:theory}, with past steps as the data.
+\begin{itemize}[nosep]
+\item \textbf{The selector needs 5 directions.} The leading-error vectors $e(c)$, $c$ in the box, span 5 of the 9 order-5
+directions.
+\item \textbf{A constant tableau reveals 4 of the 9,} however many past steps are used ($\dim U=0,2,4,4,4,4$ for 1--6 steps). RK4's
+history also reveals 4.
+\item \textbf{Four past steps with different tableaux determine all 9:} 17 vectors against 17 trees of order $\le5$. Varying the
+tableau acts as persistent excitation, the same role the data design plays in Section~\ref{sec:design}.
+\item \textbf{That full recovery is numerically useless.} Isolating order 5 requires cancelling everything down to $h^4$. With box
+tableaux, order-6 truncation is then amplified by about $10^3$, and rounding error is amplified at small $h$. The estimates were off
+by a factor of 10--1000 at every $h$ tested. This is the order barrier of Section~\ref{sec:theory}. The 4-dimensional part
+obtainable from a constant history is well conditioned: about 1\% error at $h=0.01$ and 10\% at $h=0.05$.
+\end{itemize}
+
+\paragraph{A free selector.} At each step:
+\begin{enumerate}[nosep]
+\item Take $k_1$ at $y_n$ and the 16 stage derivatives of the previous four steps.
+\item Eliminate all trees of order $\le4$ exactly, by projecting onto the null space of their coefficient rows.
+\item Form a Gaussian posterior for the order-5 and order-6 elementary differentials. The prior standard deviation of $F_\tau$ is
+$|f|\,\omega^{|\tau|-1}$, where the local frequency $\omega$ is estimated from the accurately determined orders 2--4. The noise
+model is rounding error.
+\item Choose the box tableau that minimizes the posterior expected $|\mathrm{LTE}(c)|^2$.
+\end{enumerate}
+The first four steps use a fixed box tableau. No extra evaluations of $f$ are needed, and every step is an exact order-4 method with
+bounded coefficients. The prior is either isotropic (no training) or \emph{learned}: a single $29\times29$ covariance of
+normalized order-5 and order-6 elementary differentials, pooled over states and components of the training families.
+
+\paragraph{Protocol.} Eight-family suite, wide $h$ range, 32-step rollouts (longer than in Table~\ref{tab:transfer}, so that the
+history window matters). Leave-one-family-out over 8 folds; the prior and the comparison networks are fitted on 7 families. The
+networks were retrained for this protocol, and absolute numbers differ from Table~\ref{tab:transfer}.
+
+\begin{table}[h]\centering\small
+\caption{Held-out family, 32-step rollouts: geometric mean of MSE/MSE(RK4) over the 8 folds (test seed 300). Seeds 301--303 are
+in the text.}\label{tab:history}
+\begin{tabular}{lc}\toprule
+method & held-out family\\\midrule
+leading-error selector (exact derivatives) & 0.20\\\midrule
+\textbf{free selector, learned prior} & \textbf{0.46}\\
+free selector, isotropic prior (no training) & 0.55\\
+network: previous-step history (2 seeds) & 0.75--0.76\\
+network: scale-free features (2 seeds) & 0.85--0.87\\
+constant tableau fitted on the 7 training families & 0.69\\\midrule
+constant box tableau fitted on all 8 families (not held out) & 0.60\\
+Ralston (1962) & 0.63\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.} Table~\ref{tab:history}.
+\begin{itemize}[nosep]
+\item \textbf{The free selector transfers.} With the learned prior it reaches $0.46$ on held-out families, against $0.60$ for the
+constant box tableau fitted on all 8 families (an optimistic baseline) and $0.63$ for Ralston: about 9\% fewer steps than RK4 at equal error. On three further test seeds it
+gave $0.47$--$0.49$, against $0.62$--$0.68$ for that constant tableau.
+\item \textbf{The learned prior loses nothing on unseen families.} Fitting it on all 8 families, including the test family, gives the
+same $0.46$. It is the only learned component in this paper that improves performance on held-out families.
+\item \textbf{Networks given the same information do not transfer} ($0.75$--$0.87$).
+\item \textbf{Order 4 is kept.} Fitted global slopes are $3.97$--$4.63$ on every family.
+\item \textbf{The gap to the exact selector is observability, not calibration.} A 5-step window ($0.50$), exploration by Thompson
+sampling ($0.53$), inflating the noise model, and a prior conditioned on the order-2--4 estimates ($0.46$) gave no gain. Choosing
+$c_3$ after $k_2$ has been computed gave a small one ($0.45$).
+\item \textbf{Amortizing exact derivatives does not help.} Running the exact selector only every $K$ steps gave $0.30$ ($K=1$), $0.42$
+($K=4$) and $0.63$ ($K=16$), and choosing once per problem gave $0.74$, worse than Ralston. The best tableau changes on the time
+scale of the dynamics.
+\end{itemize}
+
+\paragraph{A dimension caveat.} On new families of higher dimension (prior fitted on the 2-D suite only), even the exact
+selector's advantage shrinks (Table~\ref{tab:newdims}). Two tableau parameters can nearly cancel a 2-D error vector, but not a 10-D
+one. The large adaptive gains on the 2-D suite, including the oracle's in Table~\ref{tab:transfer}, are therefore partly a
+low-dimension effect.
+\begin{table}[h]\centering\small
+\caption{New families of higher dimension, 32-step rollouts: geometric mean of MSE/MSE(RK4) over 4 step sizes. ``Constant'' is the box tableau of Table~\ref{tab:history}.}\label{tab:newdims}
+\begin{tabular}{lcccc}\toprule
+family & constant & exact selector & free, isotropic & free, learned\\\midrule
+restricted 3-body ($d=4$) & 0.77 & 0.016 & 0.34 & 0.38\\
+Lorenz-63 ($d=3$) & 0.79 & 0.39 & 0.78 & 0.75\\
+Burgers, 16 grid points & 1.23 & 0.74 & 1.24 & 1.21\\
+Lorenz-96 ($d=10$) & 1.06 & 1.02 & 1.05 & 1.07\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Cost.} No extra evaluations of $f$. The overhead per step is fixed and independent of $d$: a small tree-system
+computation and a solve with 17 unknowns, about $0.1$\,ms per instance-step in our unoptimized code. That is negligible when $f$ is
+expensive and not worthwhile for cheap 2-D right-hand sides. The tree rows depend only on the tableau sequence and could be
+cached.
+
+\paragraph{Related ideas.} Two-step RK methods \cite{tsrk} reuse past stages to raise order, and probabilistic ODE solvers
+\cite{schober} place Gaussian priors on the solution. Here the past stages are used instead to estimate the error term and choose
+among order-4 methods, with the identifiability analysis telling which part of that term the history determines.
+
+%=====================================================================
+\section{Discussion}
+\paragraph{What is new and what is known.}
+\begin{center}\small
+\begin{tabular}{p{.47\linewidth}p{.45\linewidth}}\toprule
+result & status\\\midrule
+Recovery tracks the rank of the data map (quadrature and RK) & new as a systematic empirical finding\\
+Design-matrix rank criterion; bias formula for the data minimizer & new as stated; uses classical B-series and independence results\\
+Order barrier $\varepsilon^{(p+1-q)/(p+1)}$ & classical Richardson trade-off; new as applied to learning\\
+Per-order projected loss; penalty-free recovery of order 5 & apparently new; data-only analogue of Guo et al.'s regularizer\\
+Linear benchmarks cannot separate order-4 methods & classical fact; new as a stated pitfall for learned solvers\\
+Wall / removable classification of the Kutta chart & new but modest; the special families are classical\\
+Negative transfer of state-dependent tableaux; Ralston baseline & new as a systematic negative result\\
+What a step history reveals about order 5 (4/9 vs 9/9; barrier); free history selector that transfers & apparently new; ingredients (B-series, Gaussian priors, reuse of past stages) known\\
+Adaptive gains shrink with dimension & new as a stated caveat\\
+Linear and scalar degeneracies; family-specific order (Guo et al.) & known\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Limitations.} Seed counts are small (3--10 per setting). One optimizer family is used per experiment. The problem
+families are low-dimensional and mostly analytic. Adaptive gains are largest on low-dimensional problems (Section~\ref{sec:history}). The bias formula is
+proved to leading order only.
+
+\paragraph{Open questions.} Data designs robust to noisy targets, where the barrier is governed by the data noise rather than
+rounding. Implicit and adaptive-step methods. Closing the gap between the free and exact selectors, and per-block tableaux that
+keep the adaptive gain in high dimension.
+
+%=====================================================================
+\appendix
+\section{Problem families}\label{app:families}
+State $(u,v)$; parameters $a,b,g$ drawn uniformly per instance; initial states and start times random.
+
+\emph{Four-family set:} rotation $u'=-au-bv$, $v'=bu-av$; logistic $u'=au(1-u)$, $v'=bv(1-v)$; triangular $u'=-au$, $v'=-bv+gu^2$;
+forced decay $u'=-au+g\sin bt$, $v'=-av+g\cos bt$. All have analytic solutions.
+
+\emph{Eight-family suite:} logistic, triangular, forced decay (as above); van der Pol $u'=v$, $v'=a(1-u^2)v-u$; Lotka--Volterra
+$u'=u(a-bv)$, $v'=v(gu-1)$; damped pendulum $u'=v$, $v'=-a\sin u-bv$; Duffing $u'=v$, $v'=-au-bu^3-gv$; Brusselator
+$u'=a-(b+1)u+u^2v$, $v'=bu-u^2v$. References use RK4 with 64--4096 substeps.
+
+\emph{Engineered RK data:} triangular cubic flows from the origin with an exact polynomial solution of degree 4.
+
+\section{Training details}
+Quadrature and the recovery experiments use SciPy trust-region least squares with exact Jacobians from PyTorch forward-mode
+differentiation, or Adam followed by L-BFGS. Trajectory and state-dependent models use Adam with validation checkpointing and
+gradient clipping. Networks have two hidden layers of width 32 with tanh activations. All code and logs are in the project repository
+(\texttt{rk\_identifiability.py}, \texttt{bseries.py}, \texttt{rk\_walls.py}, \texttt{rk\_adaptive*.py}).
+
+\begin{thebibliography}{9}
+\bibitem{butcher} J.~C.~Butcher, \emph{Numerical Methods for Ordinary Differential Equations}, Wiley.
+\bibitem{hnw} E.~Hairer, S.~P.~N{\o}rsett, G.~Wanner, \emph{Solving Ordinary Differential Equations I}, Springer.
+\bibitem{bp} J.~C.~Butcher, H.~Podhaisky, Isomeric trees and the order of Runge--Kutta methods, arXiv:2112.01608 (2021).
+\bibitem{kutta} W.~Kutta, Beitrag zur n\"aherungsweisen Integration totaler Differentialgleichungen, Z.\ Math.\ Phys.\ 46 (1901).
+\bibitem{ralston} A.~Ralston, Runge--Kutta methods with minimum error bounds, Math.\ Comp.\ 16 (1962).
+\bibitem{guo} Y.~Guo et al., Personalized algorithm generation: a case study in learning ODE integrators, SIAM J.\ Sci.\ Comput.\ (2022), arXiv:2105.01303.
+\bibitem{gusak} J.~Gusak et al., Meta-solver for neural ordinary differential equations, arXiv:2103.08561 (2021).
+\bibitem{ouala} S.~Ouala et al., Learning Runge--Kutta integration schemes for ODE simulation and identification, arXiv:2105.04999 (2021).
+\bibitem{ikm} T.~Izgin, D.~Ketcheson, A.~Meister, on order conditions for methods with solution-dependent coefficients (NB-series).
+\bibitem{gcj} J.~Gu, Chen, J.-H.~Jung, Explicit radial basis function Runge--Kutta methods, Numer.\ Algorithms (2025), arXiv:2403.08253.
+\bibitem{tsrk} Z.~Jackiewicz, S.~Tracogna, A general class of two-step Runge--Kutta methods for ordinary differential equations, SIAM J.\ Numer.\ Anal.\ 32 (1995).
+\bibitem{schober} M.~Schober, D.~Duvenaud, P.~Hennig, Probabilistic ODE solvers with Runge--Kutta means, NeurIPS (2014).
+\end{thebibliography}
+\end{document}
