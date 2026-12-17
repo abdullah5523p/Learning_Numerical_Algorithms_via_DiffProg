@@ -47,7 +47,7 @@
 \newcommand{\src}[1]{{\scriptsize\textcolor{muted}{#1}}}
 
 \title{On Discovering and Improving Numerical Algorithms\\via Differentiable Programming}
-\subtitle{Quadrature and Runge--Kutta methods: learning them is an identifiability problem}
+\subtitle{Quadrature and Runge--Kutta methods: exploring the identifiability problem}
 \author{Abdullah Ahmed}
 \institute{CMSC838B: Differentiable Programming for Agentic AI and Physical Intelligence}
 \date{17 December 2026}
@@ -68,12 +68,12 @@
 \[\int_{-1}^{1} f \approx \sum_i w_i f(x_i)\]
 Gauss--Legendre is the unique best rule.
 \end{block}
-\column{0.32\textwidth}
+\column{0.35\textwidth}
 \begin{block}{Runge--Kutta}
-\[y_{n+1} = y_n + h\sum_i b_i k_i\]
-The tableau $(a_{ij}, b_i, c_i)$ sets the order.
+\[y_{n+1} = y_n + h\sum_i b_i k_i(A,c)\]
+for $\dot{y}=f(y,t)$. The tableau $(a_{ij}, b_i, c_i)$ sets the order.
 \end{block}
-\column{0.32\textwidth}
+\column{0.3\textwidth}
 \begin{alertblock}{Differentiable programming}
 Write the algorithm in an autodiff framework and \textbf{train its coefficients} on data.
 \end{alertblock}
@@ -89,7 +89,7 @@ Write the algorithm in an autodiff framework and \textbf{train its coefficients}
 \end{frame}
 
 % ================================================================ background
-\begin{frame}{Background: order conditions are indexed by rooted trees}
+\begin{frame}{Background: RK order conditions and rooted trees}
 One explicit RK step has the B-series defect \src{(Butcher; Hairer--N{\o}rsett--Wanner)}
 \[
   y_1 - y(t+h) \;=\; \sum_{\tau} \frac{h^{|\tau|}}{\sigma(\tau)}\,
@@ -152,28 +152,29 @@ All train by \hl{differentiating through rollouts}.
 % ================================================================ PART I
 \section{Part I: Discovering}
 
-\begin{frame}{Warm-up: quadrature recovery follows the rank of the data}
+\begin{frame}{Warm-up: quadrature recovery and rank of the data}
+Trained to recover $D$-polynomial exactness, the problem is solving a linear system
+\[\int x^k = \sum_i w_i x_i^k\qquad 0\leq k\leq D\]
 \centering\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lccc}
 \toprule
 Training data ($m$ nodes) & Recovered ($m{=}3$) & Recovered ($m{=}4$) & Rank / params ($m{=}4$) \\
 \midrule
 $N=m$ polynomials & 0/5 & 0/5 & 4/7 \\
-$N=2m$ & \hl{5/5} & \hl{5/5} & \hl{7/7} \\
+$N=2m$, weight sum constraints & \hl{5/5} & \hl{5/5} & \hl{7/7} \\
 $N=4m$, no constraints at all & \hl{5/5} & \hl{5/5} & \hl{8/8} \\
 Max degree $2m-2$ & 0/5 & 0/5 & 6/7 \\
 Even polynomials only & 0/5 & 0/5 & 3/7 \\
 \bottomrule
 \end{tabular}
-\vspace{1.2em}
 \begin{alertblock}{Takeaway}
-Rank-deficient data reach training error $\sim10^{-30}$ with \textbf{wrong} nodes (errors $0.01$--$0.5$).\\
-A small loss is not evidence of recovery.
-\end{alertblock}
+Rank-deficient data reach training error $\sim10^{-30}$ with \textbf{wrong} nodes (errors $0.01$--$0.5$).\end{alertblock}
 \spnote{About 60 s. Also: exact expected loss recovers 20/20 in the Legendre basis, 15/20 with monomials (conditioning).}
 \end{frame}
 
-\begin{frame}{Runge--Kutta, the obvious way: fitting trajectories loses order}
+\begin{frame}{Runge--Kutta via trajectory-fitting}
+\textbf{The obvious way.} Train over a bunch of ODE families with trajectory-matching loss.
+
 \centering
 \begin{tabular}{lcc}
 \toprule
@@ -196,14 +197,14 @@ Classical RK4 & $1.25\times10^{-5}$ & \hl{4.01} \\
 \spnote{About 60 s. The loss rewards accuracy at the training step sizes, not order; and the data cannot see half the conditions.}
 \end{frame}
 
-\begin{frame}{Theory: learning a method is an identifiability problem}
+\begin{frame}{Theory: the problem of identifiability}
 \begin{columns}[c,onlytextwidth]
 \column{0.5\textwidth}\small
 Stack one-step errors over data:
 \[ e \;=\; \sum_{k} M_k\, r_k, \qquad r_k = (r_\tau)_{|\tau|=k} \]
 \begin{enumerate}
   \item \textbf{Rank criterion.} Order $p$ is identifiable iff every $M_k$, $k\le p$, has full column rank.
-  \item \textbf{Bias formula.} Otherwise the data minimizer is $r_{\le p} \approx -M_{\le p}^{+} M_{>p}\, r_{>p}$.
+  \item \textbf{Bias formula.} Even at full rank, the data minimizer is $r_{\le p} \approx -M_{\le p}^{+} M_{>p}\, r_{>p}$ such that $\|r_{\le q}\| \sim h^{p+1-q}$ for $q \le p$.
   \item \textbf{Order barrier.} Isolating high orders amplifies noise: a precision floor.
 \end{enumerate}
 \column{0.48\textwidth}
