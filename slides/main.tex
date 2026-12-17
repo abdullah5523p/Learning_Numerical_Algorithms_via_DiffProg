@@ -153,7 +153,7 @@ All train by \hl{differentiating through rollouts}.
 \section{Part I: Discovering}
 
 \begin{frame}{Warm-up: quadrature recovery and rank of the data}
-Trained to recover $D$-polynomial exactness, the problem is solving a linear system
+Trained to recover $D$-polynomial exactness, the problem is solving a polynomial system
 \[\int x^k = \sum_i w_i x_i^k\qquad 0\leq k\leq D\]
 \centering\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lccc}
@@ -161,7 +161,7 @@ Trained to recover $D$-polynomial exactness, the problem is solving a linear sys
 Training data ($m$ nodes) & Recovered ($m{=}3$) & Recovered ($m{=}4$) & Rank / params ($m{=}4$) \\
 \midrule
 $N=m$ polynomials & 0/5 & 0/5 & 4/7 \\
-$N=2m$, weight sum constraints & \hl{5/5} & \hl{5/5} & \hl{7/7} \\
+$N=2m$, weights sum to 2 & \hl{5/5} & \hl{5/5} & \hl{7/7} \\
 $N=4m$, no constraints at all & \hl{5/5} & \hl{5/5} & \hl{8/8} \\
 Max degree $2m-2$ & 0/5 & 0/5 & 6/7 \\
 Even polynomials only & 0/5 & 0/5 & 3/7 \\
