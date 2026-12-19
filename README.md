@@ -77,7 +77,7 @@ The realistic niche is fixed-step, low-dimensional, accuracy-sensitive integrati
 ```
 src/        all code (flat modules; run from the repository root)
 results/    saved outputs of every experiment (JSON/logs, small .pt checkpoints)
-notebooks/  early quadrature and RK experiments (paper Sections 2 and 4)
+notebooks/  early quadrature and RK experiments (paper Sections 3 and 4)
 demo/       demo animations and figures
 paper/      paper source, PDF and figures
 slides/     Beamer slides (main.tex), PDF, and build_pptx.py
@@ -99,13 +99,13 @@ Run every script **from the repository root**, e.g. `python src/rk_identifiabili
 
 | Paper section | Code |
 |---|---|
-| 2, 4.1 Quadrature | `quadrature.py`, `quadrature_weak.py`; notebooks 01, 05 |
-| 4.2 RK on trajectory data | `rk.py`, `rk_ablation.py`, `rk_plots.py`; notebook 02 |
-| 4.3 Recovery experiments | `rk_recovery.py`, `rk_natural_recovery.py`, `rk_extra_plots.py`; notebook 06 |
-| 5 Identifiability theory, 6 Data design | `bseries.py`, `rk_identifiability.py` |
-| 7.1 Geometry of the Kutta chart | `rk_order4.py`, `rk_walls.py` |
-| 7.2 State-dependent tableaux | `rk_adaptive.py` and `rk_adaptive_*.py` (wide h, features, imitation, log loss, exact derivatives, Ralston baseline, h-dependence); `rk_scalar_order5.py` (scalar remark) |
-| 7.3 Free history selector | `rk_history_info.py`, `rk_history_selector.py`, `rk_history_newdims.py` |
+| 3 Quadrature | `quadrature.py`, `quadrature_weak.py`; notebooks 01, 05 |
+| 4.1 RK, fitting trajectories | `rk.py`, `rk_ablation.py`, `rk_plots.py`; notebook 02 |
+| 4.2 RK, fitting single steps | `rk_recovery.py`, `rk_natural_recovery.py`, `rk_extra_plots.py`; notebook 06 |
+| 4.2 Rank and precision checks, 5 Data design | `bseries.py`, `rk_identifiability.py` |
+| 6 Safe box and Kutta chart (Appendix A.4) | `rk_order4.py`, `rk_walls.py` |
+| 6.1 Neural network tableaux | `rk_adaptive.py` and `rk_adaptive_*.py` (wide h, features, imitation, log loss, exact derivatives, Ralston baseline, h-dependence); `rk_scalar_order5.py` (scalar order-5 side experiment) |
+| 6.2 Free history selector | `rk_history_info.py`, `rk_history_selector.py`, `rk_history_newdims.py` |
 | Comparison with adaptive solvers (slides) | `rk_vs_dopri.py`, `rk_adaptive_h.py` |
 | Figures and demos | `paper_figures.py`, `slide_figures.py`, `demo_discover.py`, `demo_improve.py` |
 
